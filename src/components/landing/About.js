@@ -8,11 +8,6 @@ import {
 } from 'react-icons/ri';
 import { LuClipboardCheck } from "react-icons/lu";
 
-
-// ==========================================
-// PREMIUM WRAPPER: Interactive Spotlight Card
-// Creates a glow effect that follows the cursor
-// ==========================================
 const SpotlightCard = ({ children, className = "", isBlue = false }) => {
     const mouseX = useMotionValue(0);
     const mouseY = useMotionValue(0);
@@ -58,10 +53,6 @@ const SpotlightCard = ({ children, className = "", isBlue = false }) => {
     );
 };
 
-// ==========================================
-// CARD 1: Predictive Market Insights
-// Animation: Glassmorphism pills with slow organic float
-// ==========================================
 const MarketInsightsVisual = () => {
     const outlinePills = [
         { w: 'w-20', top: 'top-[20%]', left: 'left-[5%]' },
@@ -138,10 +129,6 @@ const MarketInsightsVisual = () => {
     );
 };
 
-// ==========================================
-// CARD 2: Smart Contract Optimization
-// Animation: Dynamic scanning glow and continuous processing
-// ==========================================
 const OptimizationVisual = () => (
     <div className="relative w-full h-[220px] mt-6 flex items-end justify-center overflow-hidden">
         {/* Layered Stack */}
@@ -188,10 +175,6 @@ const OptimizationVisual = () => (
     </div>
 );
 
-// ==========================================
-// CARD 3: Personalized User Experience
-// Animation: Glowing SVG drop-shadow and smooth wave flow
-// ==========================================
 const ChartVisual = () => {
     return (
         <div className="relative w-full h-[280px] md:h-full flex items-end justify-end overflow-hidden pt-8 pl-6 md:pl-10">
@@ -261,10 +244,6 @@ const ChartVisual = () => {
     );
 };
 
-// ==========================================
-// CARD 4: Compliance Metrics
-// Animation: Premium shimmer sweep across the active audit card
-// ==========================================
 const MetricsVisual = () => {
     return (
         <div className="relative w-full mt-8 flex flex-wrap gap-3">
@@ -303,17 +282,9 @@ const MetricsVisual = () => {
     );
 };
 
-// ==========================================
-// MAIN COMPONENT
-// ==========================================
 export default function Features() {
     return (
-        <section className="relative w-full py-24 bg-[#0A0D14] overflow-hidden font-sans selection:bg-blue-500/30">
-            
-            {/* Ambient Background Glows */}
-            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/5 blur-[120px] pointer-events-none" />
-            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-yellow-500/5 blur-[120px] pointer-events-none" />
-
+        <section className="relative w-full py-24 bg-[#020202] overflow-hidden font-sans">
             <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-8 max-w-[1100px]">
                 
                 {/* Section Header */}
