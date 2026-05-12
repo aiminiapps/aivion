@@ -1,296 +1,331 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
-import { motion } from 'framer-motion';
-import * as THREE from 'three';
+import React, { useRef, useState } from 'react';
+import { motion, useMotionTemplate, useMotionValue } from 'framer-motion';
 import { 
-    RiMoneyDollarCircleLine, 
-    RiLinksLine, 
-    RiPulseLine, 
-    RiWallet3Line, 
-    RiBarChartBoxLine, 
-    RiCpuLine 
+    RiSettings4Fill, 
+    RiLoader4Line 
 } from 'react-icons/ri';
+import { LuClipboardCheck } from "react-icons/lu";
 
-// --- 1. ADVANCED SHADER BEAM (Liquid Plasma) ---
-// This uses noise to create a "flowing river" of light rather than static particles.
 
-const flowVertexShader = `
-varying vec2 vUv;
-varying vec3 vPos;
-uniform float uTime;
+// ==========================================
+// PREMIUM WRAPPER: Interactive Spotlight Card
+// Creates a glow effect that follows the cursor
+// ==========================================
+const SpotlightCard = ({ children, className = "", isBlue = false }) => {
+    const mouseX = useMotionValue(0);
+    const mouseY = useMotionValue(0);
 
-void main() {
-    vUv = uv;
-    vPos = position;
-    
-    // Add a sine wave ripple to the geometry itself for depth
-    vec3 pos = position;
-    pos.z += sin(pos.x * 0.5 + uTime) * 2.0; 
-    
-    gl_Position = projectionMatrix * modelViewMatrix * vec4(pos, 1.0);
-}
-`;
+    const handleMouseMove = ({ currentTarget, clientX, clientY }) => {
+        const { left, top } = currentTarget.getBoundingClientRect();
+        mouseX.set(clientX - left);
+        mouseY.set(clientY - top);
+    };
 
-const flowFragmentShader = `
-varying vec2 vUv;
-uniform float uTime;
-uniform vec3 uColor;
-
-// Simplex Noise function for organic "smoke" look
-vec3 mod289(vec3 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec2 mod289(vec2 x) { return x - floor(x * (1.0 / 289.0)) * 289.0; }
-vec3 permute(vec3 x) { return mod289(((x*34.0)+1.0)*x); }
-float snoise(vec2 v) {
-    const vec4 C = vec4(0.211324865405187, 0.366025403784439, -0.577350269189626, 0.024390243902439);
-    vec2 i  = floor(v + dot(v, C.yy) );
-    vec2 x0 = v - i + dot(i, C.xx);
-    vec2 i1;
-    i1 = (x0.x > x0.y) ? vec2(1.0, 0.0) : vec2(0.0, 1.0);
-    vec4 x12 = x0.xyxy + C.xxzz;
-    x12.xy -= i1;
-    i = mod289(i);
-    vec3 p = permute( permute( i.y + vec3(0.0, i1.y, 1.0 )) + i.x + vec3(0.0, i1.x, 1.0 ));
-    vec3 m = max(0.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.0);
-    m = m*m ;
-    return 130.0 * dot(m, vec3( dot(x0,p.x), dot(x12.xy,p.y), dot(x12.zw,p.z) ));
-}
-
-void main() {
-    // 1. Create the main beam shape (Horizontal Fade)
-    float beamWidth = 1.0 - abs(vUv.y - 0.5) * 2.0;
-    beamWidth = pow(beamWidth, 3.0); // Sharpen the edge
-
-    // 2. Add Flowing Noise
-    float noise1 = snoise(vec2(vUv.x * 4.0 - uTime * 0.5, vUv.y * 2.0));
-    float noise2 = snoise(vec2(vUv.x * 8.0 - uTime * 0.2, vUv.y * 10.0));
-    
-    // Combine noise layers
-    float turbulence = noise1 * 0.5 + noise2 * 0.2;
-    
-    // 3. Color Mixing
-    // Mix between Gold and Hot White based on noise intensity
-    vec3 color = mix(uColor, vec3(1.0, 1.0, 0.8), turbulence + 0.2);
-    
-    // 4. Alpha Masking
-    float alpha = beamWidth * (0.5 + turbulence); // Modulate alpha by noise
-    
-    // Fade edges horizontally
-    alpha *= smoothstep(0.0, 0.2, vUv.x) * smoothstep(1.0, 0.8, vUv.x);
-
-    gl_FragColor = vec4(color, alpha * 0.8);
-}
-`;
-
-const FlowBeam = () => {
-    const mountRef = useRef(null);
-
-    useEffect(() => {
-        if (!mountRef.current) return;
-
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(75, window.innerWidth / 800, 0.1, 100);
-        camera.position.z = 12;
-
-        const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
-        renderer.setSize(window.innerWidth, 800);
-        mountRef.current.appendChild(renderer.domElement);
-
-        // Create a long, wavy plane
-        const geometry = new THREE.PlaneGeometry(50, 8, 100, 20);
-        const material = new THREE.ShaderMaterial({
-            vertexShader: flowVertexShader,
-            fragmentShader: flowFragmentShader,
-            uniforms: {
-                uTime: { value: 0 },
-                uColor: { value: new THREE.Color(0xFFD700) }
-            },
-            transparent: true,
-            depthWrite: false,
-            blending: THREE.AdditiveBlending,
-            side: THREE.DoubleSide
-        });
-
-        const mesh = new THREE.Mesh(geometry, material);
-        // Tilt it slightly for dynamic angle
-        mesh.rotation.z = -0.05;
-        scene.add(mesh);
-
-        // --- SECONDARY PARTICLES (Floating Dust) ---
-        const pGeo = new THREE.BufferGeometry();
-        const pCount = 200;
-        const pPos = new Float32Array(pCount * 3);
-        for(let i=0; i<pCount*3; i++) pPos[i] = (Math.random()-0.5) * 40;
-        pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
-        const pMat = new THREE.PointsMaterial({ color: 0xFFD700, size: 0.1, transparent: true, opacity: 0.4 });
-        const particles = new THREE.Points(pGeo, pMat);
-        scene.add(particles);
-
-        const animate = () => {
-            requestAnimationFrame(animate);
-            const time = performance.now() * 0.001;
-            
-            material.uniforms.uTime.value = time;
-            
-            // Gently drift particles
-            particles.rotation.x = time * 0.05;
-            particles.position.x = Math.sin(time * 0.2) * 2;
-
-            renderer.render(scene, camera);
-        };
-        animate();
-
-        const handleResize = () => {
-            camera.aspect = window.innerWidth / 800;
-            camera.updateProjectionMatrix();
-            renderer.setSize(window.innerWidth, 800);
-        };
-        window.addEventListener('resize', handleResize);
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            if(mountRef.current) mountRef.current.innerHTML = '';
-        };
-    }, []);
-
-    return <div ref={mountRef} className="absolute top-1/2 left-0 w-full -translate-y-1/2 h-[800px] z-0 pointer-events-none opacity-80 mix-blend-screen" />;
-};
-
-// --- 2. COCKPIT SCREEN CARD (SVG Borders + Dash Interface) ---
-const CockpitCard = ({ title, desc, icon: Icon, delay }) => {
     return (
-        <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            whileInView={{ opacity: 1, scale: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: delay }}
-            className="group relative h-full"
+        <div
+            onMouseMove={handleMouseMove}
+            className={`group relative overflow-hidden rounded-[32px] transition-all duration-500 hover:shadow-2xl ${
+                isBlue 
+                ? 'bg-[#3A82F6]' 
+                : 'bg-[#111216] border border-white/[0.04]'
+            } ${className}`}
         >
-            {/* Main Container */}
-            <div className="relative h-full bg-black/40 backdrop-blur-xl flex flex-col p-6 transition-all duration-300">
-                
-                {/* --- A. SVG COCKPIT FRAME --- */}
-                <div className="absolute inset-0 pointer-events-none w-full h-full">
-                    <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id={`grad-${delay}`} x1="0%" y1="0%" x2="100%" y2="0%">
-                                <stop offset="0%" stopColor="#FFD700" stopOpacity="0" />
-                                <stop offset="50%" stopColor="#FFD700" stopOpacity="0.3" />
-                                <stop offset="100%" stopColor="#FFD700" stopOpacity="0" />
-                            </linearGradient>
-                        </defs>
-                        
-                        {/* Top Border Line (Faint) */}
-                        <line x1="10%" y1="0" x2="90%" y2="0" stroke="white" strokeOpacity="0.1" strokeWidth="1" />
-                        
-                        {/* Bottom Border Line (Faint) */}
-                        <line x1="10%" y1="100%" x2="90%" y2="100%" stroke="white" strokeOpacity="0.1" strokeWidth="1" />
-
-                        {/* Top Left Bracket (Thick) */}
-                        <path d="M 0 30 V 0 H 30" fill="none" stroke="#FFD700" strokeWidth="1.5" strokeOpacity="0.6" className="transition-all duration-300 group-hover:strokeOpacity-100 group-hover:shadow-[0_0_10px_#FFD700]" />
-                        
-                        {/* Bottom Right Bracket (Thick) */}
-                        <path d="M 100% 100% H calc(100% - 30px) V 100%" transform="translate(0, -30)" fill="none" /> 
-                        {/* Note: SVG calc support is tricky in path d, using CSS positioning for corners is safer, see below */}
-                    </svg>
-                    
-                    {/* CSS Absolute Positioning for reliable corners */}
-                    <div className="absolute top-0 left-0 w-8 h-8 border-t-[1.5px] border-l-[1.5px] border-[#FFD700]/40 group-hover:border-[#FFD700] transition-colors" />
-                    <div className="absolute bottom-0 right-0 w-8 h-8 border-b-[1.5px] border-r-[1.5px] border-[#FFD700]/40 group-hover:border-[#FFD700] transition-colors" />
-                    <div className="absolute top-0 right-0 w-2 h-2 bg-white/5 group-hover:bg-[#FFD700] transition-colors" />
-                </div>
-
-                {/* --- B. DASHBOARD INTERFACE LINES (Decorations) --- */}
-                {/* Header Line */}
-                {/* <div className="flex items-center gap-2 mb-6">
-                    <div className="h-px w-4 bg-[#FFD700]" />
-                    <div className="flex-1 h-px bg-white/5" />
-                    <div className={`w-1.5 h-1.5 rounded-full ${delay % 0.2 === 0 ? 'bg-green-500' : 'bg-[#FFD700]'} animate-pulse`} />
-                </div> */}
-
-                {/* --- C. CONTENT --- */}
-                <div className="flex-1 flex flex-col z-10">
-                    <div className="flex items-start justify-between mb-4">
-                        <h3 className="text-xl font-semibold text-gray-300 tracking-wide group-hover:text-[#FFD700] transition-colors">
-                            {title}
-                        </h3>
-                        <div className="p-2 hidden rounded bg-white/5 border border-white/10 text-gray-300 group-hover:text-black group-hover:bg-[#FFD700] group-hover:border-[#FFD700] transition-all duration-300">
-                            <Icon size={20} />
-                        </div>
-                    </div>
-                    
-                    <p className="text-sm text-gray-400 font-sans leading-relaxed flex-1 border-l border-white/10 pl-4 group-hover:border-[#FFD700]/30 transition-colors">
-                        {desc}
-                    </p>
-                </div>
-                {/* Background Hover Glow */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#FFD700]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none" />
+            {/* Spotlight Gradient */}
+            {!isBlue && (
+                <motion.div
+                    className="pointer-events-none absolute -inset-px rounded-[32px] opacity-0 transition duration-300 group-hover:opacity-100 z-10"
+                    style={{
+                        background: useMotionTemplate`
+                            radial-gradient(
+                                600px circle at ${mouseX}px ${mouseY}px,
+                                rgba(255,255,255,0.06),
+                                transparent 40%
+                            )
+                        `,
+                    }}
+                />
+            )}
+            
+            {/* Subtle top inner reflection */}
+            {!isBlue && <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/10 to-transparent z-20" />}
+            
+            <div className="relative z-20 h-full w-full">
+                {children}
             </div>
-        </motion.div>
+        </div>
     );
 };
 
-// --- 3. MAIN SECTION ---
-const features = [
-    {
-        title: "AI Agents",
-        desc: "Each NEO Agent behaves like an independent economic participant. It observes the chain, forms opinions, and produces intent signals based on real market behavior.",
-        icon: RiMoneyDollarCircleLine,
-    },
-    {
-        title: "On-Chain Data",
-        desc: "All insights are generated from live blockchain data. No simulations, no placeholders, and no artificial signals—only verifiable on-chain activity.",
-        icon: RiLinksLine,
-    },
-    {
-        title: "Economic Signals",
-        desc: "Signals are presented as AI interpretations such as risk, opportunity, or action candidates, helping users understand intent instead of raw transactions.",
-        icon: RiPulseLine,
-    },
-    {
-        title: "Transparent AI Wallets",
-        desc: "Every AI agent operates with a visible wallet. Users can track balances, historical actions, and performance to evaluate agent behavior over time.",
-        icon: RiWallet3Line,
-    },
-    {
-        title: "Tracking",
-        desc: "Each signal includes an Intent Score based on participation, volume, and follow-up activity, allowing users to compare and assess AI decisions.",
-        icon: RiBarChartBoxLine,
-    },
-    {
-        title: "Future Autonomy",
-        desc: "While no automatic execution occurs in the MVP, the system is designed to evolve into autonomous economic participation as AI capabilities mature.",
-        icon: RiCpuLine,
-    }
-];
+// ==========================================
+// CARD 1: Predictive Market Insights
+// Animation: Glassmorphism pills with slow organic float
+// ==========================================
+const MarketInsightsVisual = () => {
+    const outlinePills = [
+        { w: 'w-20', top: 'top-[20%]', left: 'left-[5%]' },
+        { w: 'w-32', top: 'top-[20%]', left: 'left-[30%]' },
+        { w: 'w-24', top: 'top-[20%]', left: 'left-[70%]' },
+        { w: 'w-28', top: 'top-[45%]', left: 'left-[10%]' },
+        { w: 'w-40', top: 'top-[45%]', left: 'left-[50%]' },
+        { w: 'w-36', top: 'top-[70%]', left: 'left-[5%]' },
+        { w: 'w-24', top: 'top-[70%]', left: 'left-[45%]' },
+        { w: 'w-32', top: 'top-[70%]', left: 'left-[80%]' },
+    ];
 
-export default function AboutSection() {
     return (
-        <section className="relative w-full py-32 bg-black overflow-hidden">
-            
-            {/* A. 3D FLOW BEAM (Background) */}
-            <FlowBeam />
+        <div className="relative w-full h-[200px] mt-8 overflow-hidden rounded-2xl flex flex-col items-center justify-center mask-image-[linear-gradient(to_bottom,white,transparent)]">
+            {/* Background Outline Pills */}
+            <div className="absolute inset-0 z-0 opacity-30">
+                {outlinePills.map((pill, i) => (
+                    <motion.div 
+                        key={i}
+                        animate={{ x: [0, i % 2 === 0 ? 10 : -10, 0] }}
+                        transition={{ duration: 10 + i, repeat: Infinity, ease: "easeInOut" }}
+                        className={`absolute h-[34px] border border-white/[0.08] rounded-full ${pill.w} ${pill.top} ${pill.left}`} 
+                    />
+                ))}
+            </div>
 
-            {/* B. VIGNETTE & GRID OVERLAY */}
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#000000_90%)] pointer-events-none z-[1]" />
-            <div className="absolute inset-0 opacity-[0.05] pointer-events-none z-[0]" 
-                 style={{ backgroundImage: 'linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px)', backgroundSize: '40px 40px' }} 
-            />
+            {/* Foreground Active Pills */}
+            <div className="relative z-10 flex flex-col items-center gap-3 w-full">
+                <motion.div 
+                    whileHover={{ scale: 1.05 }}
+                    animate={{ y: [-2, 2, -2] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    className="px-5 py-2 bg-[#1A1A1E]/80 backdrop-blur-md border border-white/10 rounded-full flex items-center gap-2 translate-x-4 shadow-[0_8px_30px_rgba(0,0,0,0.4)] cursor-pointer"
+                >
+                    <span className="text-[#FBBF24] font-bold text-sm">#</span>
+                    <span className="text-white/90 text-xs font-medium tracking-wide">Market Forecasts</span>
+                </motion.div>
 
-            <div className="relative z-10 container mx-auto px-6 md:px-12">
-                
-                {/* 1. HEADER */}
-                <div className="text-center max-w-4xl mx-auto mb-20">
-                    <motion.h2 
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true }}
-                        className="text-3xl md:text-5xl lg:text-6xl font-semibold text-white mb-6 tracking-tight"
+                <div className="flex justify-center gap-4 w-full">
+                    <motion.div 
+                        whileHover={{ scale: 1.05 }}
+                        animate={{ y: [2, -2, 2] }}
+                        transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
+                        className="px-5 py-2 bg-[#1A1A1E]/80 backdrop-blur-md border border-white/10 rounded-full flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)] cursor-pointer"
                     >
-                        Everything You Need, <br />
-                        <span className="text-transparent pt-2 bg-clip-text bg-gradient-to-r from-[#FFD700] via-yellow-100 to-[#FFD700] drop-shadow-[0_0_25px_rgba(255,215,0,0.3)]">
-                            All in One System
-                        </span>
+                        <span className="text-[#FBBF24] font-bold text-sm">#</span>
+                        <span className="text-white/90 text-xs font-medium tracking-wide">Trend Analysis</span>
+                    </motion.div>
+                    
+                    <motion.div 
+                        whileHover={{ scale: 1.05 }}
+                        animate={{ y: [-3, 3, -3] }}
+                        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 2 }}
+                        className="px-5 py-2 bg-[#1A1A1E]/80 backdrop-blur-md border border-white/10 rounded-full flex items-center gap-2 shadow-[0_8px_30px_rgba(0,0,0,0.4)] cursor-pointer"
+                    >
+                        <span className="text-[#FBBF24] font-bold text-sm">#</span>
+                        <span className="text-white/90 text-xs font-medium tracking-wide">Data Predictions</span>
+                    </motion.div>
+                </div>
+
+                <motion.div 
+                    whileHover={{ scale: 1.05 }}
+                    animate={{ y: [1, -1, 1] }}
+                    transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+                    className="px-5 py-2 bg-[#1A1A1E]/80 backdrop-blur-md border border-white/10 rounded-full flex items-center gap-2 -translate-x-8 shadow-[0_8px_30px_rgba(0,0,0,0.4)] cursor-pointer"
+                >
+                    <span className="text-[#FBBF24] font-bold text-sm">#</span>
+                    <span className="text-white/90 text-xs font-medium tracking-wide">Insightful Trends</span>
+                </motion.div>
+            </div>
+            
+            <div className="absolute bottom-0 left-0 w-full h-20 bg-gradient-to-t from-[#111216] to-transparent z-10 pointer-events-none" />
+        </div>
+    );
+};
+
+// ==========================================
+// CARD 2: Smart Contract Optimization
+// Animation: Dynamic scanning glow and continuous processing
+// ==========================================
+const OptimizationVisual = () => (
+    <div className="relative w-full h-[220px] mt-6 flex items-end justify-center overflow-hidden">
+        {/* Layered Stack */}
+        <div className="absolute bottom-[-30px] w-[200px] h-32 bg-[#17181C] border border-white/5 rounded-t-2xl z-0" />
+        <div className="absolute bottom-[-15px] w-[240px] h-40 bg-[#1A1C23] border border-white/5 rounded-t-2xl z-10 shadow-[0_-5px_20px_rgba(0,0,0,0.5)]" />
+        
+        {/* Main Interface */}
+        <div className="relative z-20 w-[280px] h-48 bg-[#0B0D14] border border-white/10 rounded-t-[28px] flex flex-col items-center pt-8 shadow-[0_-20px_40px_rgba(0,0,0,0.6)] group">
+            
+            {/* Hover scanning line effect */}
+            <div className="absolute inset-0 overflow-hidden rounded-t-[28px] pointer-events-none">
+                <motion.div 
+                    className="w-full h-[2px] bg-gradient-to-r from-transparent via-[#3B82F6] to-transparent opacity-0 group-hover:opacity-50"
+                    animate={{ y: [0, 192, 0] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
+                />
+            </div>
+
+            <div className="relative mb-5 flex items-center justify-center">
+                <motion.div 
+                    animate={{ scale: [1, 1.2, 1], opacity: [0.2, 0.4, 0.2] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
+                    className="absolute inset-0 bg-[#3B82F6] rounded-full blur-xl" 
+                />
+                <div className="relative w-12 h-12 rounded-full bg-[#1A233A] border border-[#3B82F6]/30 flex items-center justify-center z-10">
+                    <motion.div animate={{ rotate: 360 }} transition={{ duration: 8, repeat: Infinity, ease: "linear" }}>
+                        <RiSettings4Fill className="text-[#60A5FA]" size={24} />
+                    </motion.div>
+                </div>
+            </div>
+            
+            <div className="text-white/90 font-medium text-[13px] mb-5 tracking-wide">Boost Efficiency</div>
+            
+            <motion.button 
+                whileHover={{ scale: 1.05, textShadow: "0px 0px 8px rgba(0,0,0,0.5)" }}
+                whileTap={{ scale: 0.95 }}
+                className="relative overflow-hidden w-28 py-2 bg-[#FBBF24] text-black text-[12px] font-bold rounded-full transition-colors group/btn"
+            >
+                <span className="relative z-10">Optimize</span>
+                {/* Button shine effect */}
+                <div className="absolute inset-0 -translate-x-full bg-white/30 skew-x-12 group-hover/btn:animate-[shimmer_1.5s_infinite]" />
+            </motion.button>
+        </div>
+    </div>
+);
+
+// ==========================================
+// CARD 3: Personalized User Experience
+// Animation: Glowing SVG drop-shadow and smooth wave flow
+// ==========================================
+const ChartVisual = () => {
+    return (
+        <div className="relative w-full h-[280px] md:h-full flex items-end justify-end overflow-hidden pt-8 pl-6 md:pl-10">
+            {/* Grid Lines */}
+            <div className="absolute inset-0 pt-12 pb-10 flex flex-col justify-between z-0 px-8">
+                {[300, 250, 200, 150].map((val, i) => (
+                    <div key={i} className="relative w-full h-[1px] border-b border-dashed border-white/20">
+                        <span className="absolute -left-8 -top-2 text-white/60 text-[10px]">{val}</span>
+                    </div>
+                ))}
+            </div>
+
+            {/* Advanced Graph SVG Area */}
+            <div className="absolute inset-0 z-10 pl-16">
+                <svg className="w-full h-full drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]" preserveAspectRatio="none" viewBox="0 0 100 100">
+                    <defs>
+                        <linearGradient id="yellowGradient" x1="0" x2="0" y1="0" y2="1">
+                            <stop offset="0%" stopColor="rgba(251, 191, 36, 0.2)" />
+                            <stop offset="100%" stopColor="rgba(251, 191, 36, 0)" />
+                        </linearGradient>
+                    </defs>
+                    
+                    <path d="M 0 100 Q 20 85 45 95 T 80 50 T 110 80 V 100 H 0 Z" fill="url(#yellowGradient)" />
+                    <path d="M 0 100 Q 25 70 50 85 T 85 40 T 110 60 V 100 H 0 Z" fill="rgba(255, 255, 255, 0.08)" />
+                    
+                    {/* Glowing flow line */}
+                    <motion.path 
+                        d="M -10 100 Q 20 85 45 95 T 80 50 T 110 80" 
+                        fill="none" 
+                        stroke="#FBBF24" 
+                        strokeWidth="2.5" 
+                        strokeLinecap="round"
+                        strokeDasharray="200"
+                        animate={{ strokeDashoffset: [200, 0] }}
+                        transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
+                    />
+                </svg>
+            </div>
+
+            {/* Tooltip & Connecting Elements */}
+            <div className="absolute top-[40%] left-[60%] -translate-x-1/2 -translate-y-1/2 z-30">
+                <motion.div 
+                    animate={{ y: [-4, 4, -4] }}
+                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                    className="bg-white text-black px-4 py-2.5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.3)] flex items-center gap-3 w-[160px] backdrop-blur-sm"
+                >
+                    <motion.div 
+                        animate={{ scale: [1, 1.2, 1] }} 
+                        transition={{ duration: 2, repeat: Infinity }}
+                        className="w-2.5 h-2.5 rounded-full bg-[#FBBF24] shadow-[0_0_8px_#FBBF24]" 
+                    />
+                    <div className="flex flex-col">
+                        <span className="text-[14px] font-bold leading-tight tracking-tight">76,592.04</span>
+                        <span className="text-[10px] text-gray-500 font-medium leading-tight">Network activity</span>
+                    </div>
+                </motion.div>
+                
+                <div className="absolute top-[100%] left-[24px] w-px h-[60px] bg-gradient-to-b from-white/80 to-transparent" />
+                
+                <motion.div 
+                    animate={{ boxShadow: ["0 0 0 0 rgba(251,191,36,0.6)", "0 0 0 10px rgba(251,191,36,0)"] }}
+                    transition={{ duration: 1.5, repeat: Infinity }}
+                    className="absolute top-[calc(100%+55px)] left-[20px] w-2.5 h-2.5 rounded-full bg-white border-[2.5px] border-[#FBBF24]" 
+                />
+            </div>
+        </div>
+    );
+};
+
+// ==========================================
+// CARD 4: Compliance Metrics
+// Animation: Premium shimmer sweep across the active audit card
+// ==========================================
+const MetricsVisual = () => {
+    return (
+        <div className="relative w-full mt-8 flex flex-wrap gap-3">
+            <div className="flex-1 bg-[#15161A] border border-white/5 rounded-2xl p-3 flex flex-col justify-center min-w-[100px] hover:bg-[#1c1d22] transition-colors">
+                <div className="text-white/40 text-[10px] font-medium mb-1">AutoCompliance</div>
+                <div className="text-white/90 text-xs font-semibold tracking-wide">200 checks/day</div>
+            </div>
+            
+            {/* Active Audit Card with Shimmer */}
+            <div className="relative flex-[1.5] bg-[#1A2035] border border-[#2563EB]/40 rounded-2xl p-3 flex items-center gap-3 min-w-[140px] overflow-hidden group">
+                {/* Shimmer sweep animation */}
+                <motion.div 
+                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent -skew-x-12"
+                    animate={{ x: ['-200%', '200%'] }}
+                    transition={{ duration: 3, repeat: Infinity, ease: "easeInOut", repeatDelay: 1 }}
+                />
+                <div className="relative z-10 w-8 h-8 shrink-0 rounded-full bg-[#2563EB]/20 flex items-center justify-center border border-[#2563EB]/50">
+                    <LuClipboardCheck size={16} className="text-[#60A5FA]" />
+                </div>
+                <div className="relative z-10 flex flex-col justify-center">
+                    <div className="text-[#60A5FA]/80 text-[10px] font-medium mb-0.5 leading-tight">Automated audits</div>
+                    <div className="text-white text-xs font-semibold leading-tight tracking-wide">154/month</div>
+                </div>
+            </div>
+
+            <div className="flex-1 bg-[#15161A] border border-white/5 rounded-2xl p-3 flex items-center gap-2 min-w-[100px] hover:bg-[#1c1d22] transition-colors">
+                <motion.div animate={{ rotate: 360 }} transition={{ duration: 2.5, repeat: Infinity, ease: "linear" }}>
+                    <RiLoader4Line size={18} className="text-[#4B5563]" />
+                </motion.div>
+                <div className="flex flex-col justify-center">
+                    <div className="text-white/40 text-[10px] font-medium mb-0.5 leading-tight">RegTech</div>
+                    <div className="text-white/90 text-xs font-semibold leading-tight tracking-wide">95%</div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
+// ==========================================
+// MAIN COMPONENT
+// ==========================================
+export default function Features() {
+    return (
+        <section className="relative w-full py-24 bg-[#0A0D14] overflow-hidden font-sans selection:bg-blue-500/30">
+            
+            {/* Ambient Background Glows */}
+            <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-blue-600/5 blur-[120px] pointer-events-none" />
+            <div className="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-yellow-500/5 blur-[120px] pointer-events-none" />
+
+            <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-8 max-w-[1100px]">
+                
+                {/* Section Header */}
+                <div className="text-center max-w-3xl mx-auto mb-16">
+                    <motion.h2 
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="text-4xl md:text-[44px] font-semibold text-white mb-6 tracking-tight leading-[1.15]"
+                    >
+                        Revolutionizing Your Business <br />
+                        <span className="text-white">with AI-Powered Solutions</span>
                     </motion.h2>
 
                     <motion.p 
@@ -298,25 +333,58 @@ export default function AboutSection() {
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
                         transition={{ delay: 0.2 }}
-                        className="text-gray-400 text-balance text-sm sm:text-lg font-normal leading-relaxed max-w-2xl mx-auto font-sans"
+                        className="text-[#8B93A5] text-[15px] font-normal leading-relaxed max-w-2xl mx-auto"
                     >
-                        We've combined the best of crypto into a single, intuitive platform so you can trade, invest, and grow with confidence.
+                        Unlock the full potential of your business with AI-driven functions. Our solutions enhance decision-making and personalize customer experiences.
                     </motion.p>
                 </div>
 
-                {/* 2. COCKPIT CARD GRID */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                    {features.map((feature, index) => (
-                        <CockpitCard 
-                            key={index}
-                            title={feature.title}
-                            desc={feature.desc}
-                            icon={feature.icon}
-                            delay={index * 0.1}
-                        />
-                    ))}
-                </div>
+                {/* Grid Layout */}
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-5">
+                    
+                    <SpotlightCard className="md:col-span-12 lg:col-span-7 p-8 md:p-10 flex flex-col justify-between min-h-[360px]">
+                        <div className="relative z-20">
+                            <h3 className="text-[22px] font-medium text-white mb-3">Predictive Market Insights</h3>
+                            <p className="text-[#8B93A5] text-[14px] leading-relaxed max-w-[90%]">
+                                AI forecasts market trends and user behavior, offering insights for informed decisions and staying ahead in the Web3 ecosystem.
+                            </p>
+                        </div>
+                        <MarketInsightsVisual />
+                    </SpotlightCard>
 
+                    <SpotlightCard className="md:col-span-12 lg:col-span-5 p-8 md:p-10 pb-0 flex flex-col justify-between min-h-[360px]">
+                        <div className="mb-4 relative z-20">
+                            <h3 className="text-[22px] font-medium text-white mb-3">Smart Contract Optimization</h3>
+                            <p className="text-[#8B93A5] text-[14px] leading-relaxed">
+                                AI algorithms optimize smart contracts, cutting gas fees, boosting performance, and identifying vulnerabilities.
+                            </p>
+                        </div>
+                        <OptimizationVisual />
+                    </SpotlightCard>
+
+                    <SpotlightCard isBlue={true} className="md:col-span-12 lg:col-span-7 flex flex-col md:flex-row overflow-hidden min-h-[340px]">
+                        <div className="p-8 md:p-10 md:w-[45%] flex flex-col justify-center z-10 shrink-0">
+                            <h3 className="text-[22px] font-medium text-white mb-3">Personalized User Experience</h3>
+                            <p className="text-white/85 text-[14px] leading-relaxed pr-2">
+                                AI customizes user interactions by analyzing behavior and preferences, delivering tailored recommendations and content.
+                            </p>
+                        </div>
+                        <div className="md:w-[55%] relative w-full grow flex-1">
+                            <ChartVisual />
+                        </div>
+                    </SpotlightCard>
+
+                    <SpotlightCard className="md:col-span-12 lg:col-span-5 p-8 md:p-10 flex flex-col justify-between min-h-[340px]">
+                        <div className="relative z-20">
+                            <h3 className="text-[22px] font-medium text-white mb-3">Automated Compliance Monitoring</h3>
+                            <p className="text-[#8B93A5] text-[14px] leading-relaxed">
+                                Continuously monitor regulatory compliance, automatically minimizing manual oversight.
+                            </p>
+                        </div>
+                        <MetricsVisual />
+                    </SpotlightCard>
+
+                </div>
             </div>
         </section>
     );
