@@ -184,7 +184,7 @@ export default function AIAgentsSection() {
     ];
 
     return (
-        <section className="relative w-full py-20 bg-[#020202] overflow-hidden border-t border-white/[0.02]">
+        <section className="relative w-full py-20 bg-[#020202] overflow-hidden">
             
             <div className="container mx-auto px-4 md:px-6 lg:px-8 max-w-[1200px] relative z-10">
                 

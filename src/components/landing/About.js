@@ -171,28 +171,15 @@ const WalletLedgerVisual = () => (
 
 export default function NeoFeatures() {
     return (
-        <section className="relative w-full py-32 bg-[#050505] overflow-hidden selection:bg-yellow-500/30">
-            {/* Background Ambient Glow (Yellow) */}
-            <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-yellow-500/[0.03] blur-[150px] rounded-full pointer-events-none" />
-
+        <section className="relative w-full py-20 bg-[#020202] overflow-hidden selection:bg-yellow-500/30">
             <div className="container mx-auto px-6 max-w-[1200px] relative z-10">
                 
                 {/* Header Section */}
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-20">
-                    <div className="max-w-3xl">
-                        <motion.div 
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-yellow-500/20 bg-yellow-500/5 mb-6 shadow-[0_0_15px_rgba(250,204,21,0.1)]"
-                        >
-                            <RiShieldFlashLine className="text-yellow-400" />
-                            <span className="text-[10px] uppercase tracking-[0.2em] text-yellow-400/80 font-semibold">Neo Autonomous Protocol</span>
-                        </motion.div>
-                        
+                    <div className="max-w-3xl">                        
                         <h2 className="text-5xl md:text-6xl font-bold text-white tracking-tight leading-[1.1] mb-6">
                             Everything You Need, <br />
-                            <span className="text-white/40 text-4xl md:text-5xl">All in One System.</span>
+                            <span className="text-yellow-400 text-4xl md:text-5xl">All in One System.</span>
                         </h2>
 
                         <p className="text-[#8B8B8F] text-lg leading-relaxed max-w-2xl">
@@ -205,7 +192,7 @@ export default function NeoFeatures() {
                         href="/ai"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        className="group relative overflow-hidden inline-flex items-center gap-3 px-8 py-4 bg-yellow-400 text-black font-bold rounded-full text-sm shrink-0 shadow-[0_0_30px_rgba(250,204,21,0.2)] transition-all hover:bg-yellow-300 hover:shadow-[0_0_40px_rgba(250,204,21,0.4)]"
+                        className="group relative overflow-hidden inline-flex items-center gap-3 px-8 py-4 bg-yellow-400 text-black font-bold rounded-lg text-sm shrink-0 shadow-[0_0_30px_rgba(250,204,21,0.2)] transition-all hover:bg-yellow-300 hover:shadow-[0_0_40px_rgba(250,204,21,0.4)]"
                     >
                         <span className="relative z-10 tracking-wide uppercase">Launch Dashboard</span>
                         <RiArrowRightSLine className="relative z-10 transition-transform group-hover:translate-x-1" size={18} />
@@ -242,7 +229,7 @@ export default function NeoFeatures() {
                         </div>
                         <h3 className="text-xl font-medium text-white mb-4">On-Chain Data</h3>
                         <p className="text-[#8B8B8F] text-[14px] leading-relaxed">
-                            All insights generated from live blockchain data. No simulations or placeholders—only verifiable activity.
+                            All insights generated from live blockchain data. No simulations or placeholders only verifiable activity.
                         </p>
                         <DataFeedVisual />
                     </BentoCard>
