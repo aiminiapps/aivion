@@ -4,13 +4,13 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { 
     RiTwitterXFill, 
-    RiFileTextLine, 
-    RiCompass3Line 
+    RiFileTextLine,
+    RiBnbLine
 } from 'react-icons/ri';
 
 const Footer = () => {
     return (
-        <footer className="w-full bg-[#030303] pt-20 pb-10 px-6 md:px-12 overflow-hidden border-t border-white/[0.02]">
+        <footer className="w-full bg-[#020202] pt-20 pb-10 px-6 md:px-12 overflow-hidden">
             <div className="max-w-[1400px] mx-auto">
                 
                 {/* 1. UTILITY BAR: Clean and High-Contrast */}
@@ -18,26 +18,14 @@ const Footer = () => {
                     
                     {/* Copyright/Brand Signature */}
                     <div className="flex items-center gap-4 text-white/30 text-[13px] font-light tracking-wide">
-                        <div className="w-6 h-6 rounded bg-white/10 flex items-center justify-center border border-white/10">
-                            <span className="text-white text-[10px]">A</span>
-                        </div>
                         <p>© 2026 Aivion. Built for the Intelligence Layer.</p>
-                    </div>
-
-                    {/* Legal Links (Muted) */}
-                    <div className="flex items-center gap-8 text-white/30 text-[13px] font-light">
-                        {['Terms', 'Privacy', 'Security'].map((item) => (
-                            <a key={item} href="#" className="hover:text-white transition-colors">
-                                {item}
-                            </a>
-                        ))}
                     </div>
 
                     {/* Premium Social/Link Nodes */}
                     <div className="flex items-center gap-4">
-                        <FooterLink icon={RiTwitterXFill} label="X" />
-                        <FooterLink icon={RiCompass3Line} label="BSC Scan" />
-                        <FooterLink icon={RiFileTextLine} label="Docs" />
+                        <FooterLink icon={RiTwitterXFill} label="X" href="https://twitter.com/aivion_ai" />
+                        <FooterLink icon={RiBnbLine} label="BSC Scan" href="https://bscscan.com/" />
+                        <FooterLink icon={RiFileTextLine} label="Docs" href="#" />
                     </div>
                 </div>
 
@@ -92,9 +80,11 @@ const Footer = () => {
 };
 
 // Reusable link component with micro-interactions
-const FooterLink = ({ icon: Icon, label }) => (
+const FooterLink = ({ icon: Icon, label, href }) => (
     <motion.a
-        href="#"
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
         whileHover={{ y: -3, backgroundColor: 'rgba(255, 255, 255, 0.08)' }}
         className="flex items-center gap-2.5 px-4 py-2 rounded-full bg-white/[0.03] border border-white/[0.05] text-white/50 hover:text-white transition-all text-xs font-medium"
     >
