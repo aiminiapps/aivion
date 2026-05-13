@@ -61,7 +61,7 @@ export default function DashboardHeader() {
                                 <Image
                                     src="/logo.png"
                                     alt="Logo"
-                                    width={160}
+                                    width={110}
                                     height={50}
                                     className="object-contain drop-shadow-[0_0_10px_rgba(0,0,0,0.8)]"
                                     priority

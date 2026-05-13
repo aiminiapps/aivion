@@ -180,40 +180,6 @@ export default function DashboardSidebar() {
                             );
                         })}
                     </nav>
-
-                    {/* Bottom Status Panel */}
-                    <div className="mt-4 mb-8">
-                        <div className="relative p-5 bg-[#0a0a0a] border border-white/5 overflow-hidden group">
-                            {/* Animated Background Mesh */}
-                            <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,194,26,0.05),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                            
-                            {/* Decorative Tech Lines */}
-                            <div className="absolute top-0 right-0 w-8 h-8 border-t border-r border-white/10" />
-                            <div className="absolute bottom-0 left-0 w-8 h-8 border-b border-l border-white/10" />
-
-                            <div className="relative z-10 space-y-3">
-                                <div className="flex items-center justify-between text-[10px] text-gray-500 font-mono uppercase">
-                                    <span className="flex items-center gap-2">
-                                        <RiShieldCheckLine className="text-intent-green" />
-                                        System Optimal
-                                    </span>
-                                    <span>V.1.0.2</span>
-                                </div>
-                                
-                                {/* Resource Bar */}
-                                <div className="space-y-1">
-                                    <div className="flex justify-between text-[9px] text-gray-600 font-bold tracking-widest">
-                                        <span>GPU LOAD</span>
-                                        <span>34%</span>
-                                    </div>
-                                    <div className="h-1 w-full bg-gray-900 overflow-hidden">
-                                        <div className="h-full bg-gradient-to-r from-yellow-neo/50 to-yellow-neo w-[34%] animate-pulse" />
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
                 </div>
             </aside>
 
