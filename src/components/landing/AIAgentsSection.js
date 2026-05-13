@@ -39,19 +39,8 @@ const SignalCard = ({ activeIndex }) => {
                     {activeIndex === 0 && (
                         <motion.div layoutId="signal-indicator" className="absolute left-0 top-1/2 -translate-y-1/2 w-[3px] h-12 bg-[#FFD700] rounded-r-full shadow-[0_0_12px_#FFD700]" />
                     )}
-                    
-                    <div className="flex items-center justify-between mb-5">
-                        <div className="flex items-center gap-2.5">
-                            <span className="relative flex h-2 w-2">
-                                <span className={`animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 ${activeIndex === 0 ? 'opacity-75' : 'opacity-0'}`}></span>
-                                <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
-                            </span>
-                            <span className="text-[10px] uppercase tracking-[0.2em] text-white/50 font-medium">Live Stream</span>
-                        </div>
-                        <div className="text-[10px] text-[#FFD700] font-mono tracking-widest">ID: ALPHA-01</div>
-                    </div>
-                    
-                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-md bg-white/5 border border-white/10 text-white/70 text-[10px] font-bold uppercase tracking-wider mb-4">
+                                        
+                    <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-white/70 text-[10px] font-semibold tracking-wider mb-4">
                         <RiFlashlightFill size={12} className="text-[#FFD700]" /> Opportunity
                     </div>
 
