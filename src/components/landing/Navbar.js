@@ -5,11 +5,12 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { 
     RiTwitterXFill, 
     RiFileTextLine, 
-    RiCompass3Line, 
     RiMenu4Line, 
     RiCloseLine,
-    RiArrowRightSLine
+    RiArrowRightSLine,
+    RiBnbLine
 } from 'react-icons/ri';
+import Image from 'next/image';
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -27,7 +28,7 @@ const Navbar = () => {
     const navLinks = [
         { name: 'X', href: '#', icon: RiTwitterXFill },
         { name: 'Docs', href: '#', icon: RiFileTextLine },
-        { name: 'BSC Scan', href: '#', icon: RiCompass3Line },
+        { name: 'BSC Scan', href: '#', icon: RiBnbLine },
     ];
 
     return (
@@ -44,12 +45,8 @@ const Navbar = () => {
             >
                 {/* 1. BRAND LOGO */}
                 <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#FFD700] to-[#EAB308] flex items-center justify-center">
-                        <span className="text-black font-bold text-lg">A</span>
-                    </div>
-                    <span className="text-xl font-bold tracking-tighter text-white hidden sm:block">
-                        Aivion
-                    </span>
+                    <Image src="/logo.png" alt="Aivion" width={110} height={60} />
+                    
                 </div>
 
                 {/* 2. CENTER LINKS (Desktop) */}
@@ -72,9 +69,9 @@ const Navbar = () => {
                         href="/ai"
                         whileHover={{ scale: 1.02 }}
                         whileTap={{ scale: 0.98 }}
-                        className="hidden sm:flex items-center gap-2 px-5 py-2 bg-[#FFD700] text-black text-xs font-bold rounded-full shadow-[0_0_20px_rgba(255,215,0,0.2)] hover:shadow-[0_0_30px_rgba(255,215,0,0.4)] transition-all"
+                        className="hidden sm:flex items-center gap-2 px-5 py-2 bg-[#FFD700] text-black text-xs font-bold rounded-lg shadow-[0_0_20px_rgba(255,215,0,0.2)] hover:shadow-[0_0_30px_rgba(255,215,0,0.4)] transition-all"
                     >
-                        <span>INTELLIGENCE LAYER</span>
+                        <span>LAUNCH DASHBOARD</span>
                         <RiArrowRightSLine size={16} />
                     </motion.a>
 
