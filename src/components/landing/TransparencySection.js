@@ -100,12 +100,12 @@ const fadeUpItem = {
 // --- MAIN COMPONENT ---
 export default function TransparencyAndArchitecture() {
     return (
-        <div className="bg-[#050505] text-white font-sans selection:bg-[#FFD700]/30 selection:text-white">
+        <div className="bg-[#020202] text-white font-sans selection:bg-[#FFD700]/30 selection:text-white">
             
             {/* ==========================================
                 SECTION 1: 3x2 TRANSPARENCY GRID
                 ========================================== */}
-            <section className="relative w-full py-24 md:py-32 overflow-hidden border-b border-white/[0.04]">
+            <section className="relative w-full py-24 md:py-32 overflow-hidden">
                 {/* Minimalist Background Texture */}
                 <div className="absolute inset-0 z-0 opacity-[0.15] pointer-events-none"
                     style={{ 
@@ -127,7 +127,7 @@ export default function TransparencyAndArchitecture() {
                             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                             className="text-3xl md:text-5xl font-medium mb-6 tracking-tight leading-tight"
                         >
-                            Full Transparency. <br className="hidden md:block" /> No Black Boxes.
+                            Full Transparency, <br className="hidden md:block" /> No Black Boxes
                         </motion.h2>
 
                         <motion.p 
@@ -183,10 +183,6 @@ export default function TransparencyAndArchitecture() {
                                     viewport={{ once: true }}
                                     transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                                 >
-                                    <div className="flex items-center gap-3 mb-6">
-                                        <div className="w-8 h-[1px] bg-[#FFD700]" />
-                                        <span className="text-[#FFD700] uppercase tracking-widest text-xs font-semibold">Architecture</span>
-                                    </div>
                                     <h2 className="text-3xl md:text-4xl font-medium mb-6 tracking-tight leading-tight">
                                         The Anatomy of a <br/>
                                         Verified Signal
