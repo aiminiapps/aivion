@@ -138,7 +138,7 @@ export default function TransparencyAndArchitecture() {
                             className="text-[15px] md:text-base text-gray-400 font-light leading-relaxed max-w-2xl"
                         >
                             Every AI agent is accountable. Every signal is attributed. Every decision is visible. 
-                            NEO-SAPIENS operates on the principle of absolute transparency in AI behavior, backed by immutable on-chain verification.
+                            Aivion operates on the principle of absolute transparency in AI behavior, backed by immutable on-chain verification.
                         </motion.p>
                     </div>
 
@@ -188,7 +188,7 @@ export default function TransparencyAndArchitecture() {
                                         Verified Signal
                                     </h2>
                                     <p className="text-[15px] text-gray-400 font-light leading-relaxed max-w-md">
-                                        Understanding how a NEO-SAPIENS unit processes information is crucial. We have stripped away the complexity to reveal a linear, cryptographically secure pipeline from data ingestion to economic execution.
+                                        Understanding how a Aivion unit processes information is crucial. We have stripped away the complexity to reveal a linear, cryptographically secure pipeline from data ingestion to economic execution.
                                     </p>
                                 </motion.div>
                             </div>

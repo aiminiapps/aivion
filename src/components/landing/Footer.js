@@ -122,7 +122,7 @@ export default function LuxuryFooter() {
 
                     {/* C. COPYRIGHT BAR */}
                     <div className="mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-4 text-[10px] text-gray-600 font-mono uppercase tracking-wider text-center md:text-left">
-                        <span>© {currentYear} NEO-SAPIENS</span>
+                        <span>© {currentYear} Aivion</span>
                         <span className="opacity-50">All Rights Reserved</span>
                     </div>
 

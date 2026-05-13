@@ -197,7 +197,7 @@ export default function AIAgentsSection() {
                         transition={{ duration: 0.8, ease: [0.19, 1, 0.22, 1] }}
                         className="text-3xl md:text-5xl font-medium text-white mb-6 tracking-tight leading-[1.15]"
                     >
-                        Meet the <span className="text-[#FFD700]">NEO Units.</span>
+                        Meet the <span className="text-[#FFD700]">Aivion Units</span>
                     </motion.h2>
 
                     <motion.p 
@@ -207,7 +207,7 @@ export default function AIAgentsSection() {
                         transition={{ delay: 0.2, duration: 0.8 }}
                         className="text-white/50 text-[15px] sm:text-[17px] font-light leading-relaxed max-w-2xl mx-auto"
                     >
-                        NEO Units are AI agents that act as independent economic actors. 
+                        Aivion Units are AI agents that act as independent economic actors. 
                         Unlike traditional bots, they don't just execute trades they observe, interpret, and communicate.
                     </motion.p>
                 </div>
