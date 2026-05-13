@@ -12,183 +12,284 @@ import {
     RiPieChart2Line,
     RiMenu4Line,
     RiCloseLine,
-    RiShieldCheckLine,
-    RiListCheck3
+    RiListCheck3,
 } from 'react-icons/ri';
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   DATA
+───────────────────────────────────────────────────────────────────────────── */
 const sidebarItems = [
-    { id: 'overview', label: 'Command Center', icon: RiDashboardLine, href: '/ai' },
-    { id: 'signals', label: 'Signal Feed', icon: RiPulseLine, href: '/ai/signals' },
-    { id: 'watchlist', label: 'Watchlist', icon: RiEye2Line, href: '/ai/watchlist' },
-    { id: 'agents', label: 'AI Agents', icon: RiRobot2Line, href: '/ai/agents' },
-    { id: 'analytics', label: 'Analytics', icon: RiPieChart2Line, href: '/ai/analytics' },
-    { id: 'tasks', label: 'Tasks', icon: RiListCheck3, href: '/ai/tasks' },
+    { id: 'overview',  label: 'Command Center', icon: RiDashboardLine, href: '/ai' },
+    { id: 'signals',   label: 'Signal Feed',    icon: RiPulseLine,     href: '/ai/signals' },
+    { id: 'watchlist', label: 'Watchlist',       icon: RiEye2Line,      href: '/ai/watchlist' },
+    { id: 'agents',    label: 'AI Agents',       icon: RiRobot2Line,    href: '/ai/agents' },
+    { id: 'analytics', label: 'Analytics',       icon: RiPieChart2Line, href: '/ai/analytics' },
+    { id: 'tasks',     label: 'Tasks',           icon: RiListCheck3,    href: '/ai/tasks' },
 ];
 
+/* ─────────────────────────────────────────────────────────────────────────────
+   NAV BUTTON  (self-contained, drop-in)
+───────────────────────────────────────────────────────────────────────────── */
+function NavButton({
+    item,
+    isActive,
+    setIsOpen,
+}) {
+    const [hovered, setHovered] = useState(false);
+    const lit = isActive || hovered;
+
+    return (
+        <Link
+            href={item.href}
+            onClick={() => setIsOpen(false)}
+            className="block"
+            onMouseEnter={() => setHovered(true)}
+            onMouseLeave={() => setHovered(false)}
+        >
+            <motion.div
+                animate={{
+                    background: isActive
+                        ? 'linear-gradient(135deg,#1c1c1c 0%,#111111 100%)'
+                        : hovered
+                        ? 'linear-gradient(135deg,#161616 0%,#0d0d0d 100%)'
+                        : 'linear-gradient(135deg,#111111 0%,#0a0a0a 100%)',
+                    borderColor: isActive
+                        ? 'rgba(255,194,26,0.28)'
+                        : hovered
+                        ? 'rgba(255,255,255,0.08)'
+                        : 'rgba(255,255,255,0.04)',
+                    boxShadow: isActive
+                        ? '0 0 0 1px rgba(255,194,26,0.12), inset 0 1px 0 rgba(255,255,255,0.03)'
+                        : hovered
+                        ? '0 6px 24px rgba(0,0,0,0.5)'
+                        : '0 2px 8px rgba(0,0,0,0.3)',
+                }}
+                transition={{ duration: 0.3 }}
+                className="relative h-[54px] rounded-[10px] overflow-hidden border flex items-center cursor-pointer group"
+            >
+                {/* ── Yellow expanding background ──────────────────────────────────────── */}
+                <motion.div
+                    animate={{ width: lit ? '100%' : '50px' }}
+                    transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute left-0 top-0 bottom-0 z-0 bg-gradient-to-br from-[#ffe030] via-[#ffc21a] to-[#e6a500]"
+                    style={{ borderRadius: lit ? '10px' : '9px 0 0 9px' }}
+                >
+                    {/* dot-grid texture */}
+                    <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(0,0,0,0.15)_1.5px,transparent_1.5px)] bg-[length:7px_7px] bg-center" />
+                </motion.div>
+
+                {/* ── Icon ──────────────────────────────────────── */}
+                <div className="absolute left-0 top-0 bottom-0 w-[50px] flex items-center justify-center z-10 text-[#1a1000] pointer-events-none">
+                    <item.icon size={18} />
+                </div>
+
+                {/* ── Shimmer sweep ──────────────────────────────────────── */}
+                <AnimatePresence>
+                    {hovered && (
+                        <motion.div
+                            key="shimmer"
+                            initial={{ x: '-120%' }}
+                            animate={{ x: '240%' }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.55, ease: 'easeInOut' }}
+                            className="absolute inset-0 w-[35%] bg-gradient-to-r from-transparent via-white/20 to-transparent pointer-events-none z-10"
+                        />
+                    )}
+                </AnimatePresence>
+
+                {/* ── Label + arrow ──────────────────────────────────────── */}
+                <div className="relative z-20 flex items-center justify-between flex-1 pl-[62px] pr-4 pointer-events-none">
+                    <motion.span
+                        animate={{
+                            color: lit ? '#1a1000' : '#888888',
+                        }}
+                        transition={{ duration: 0.3 }}
+                        className="text-[13px] font-semibold  tracking-wide"
+                    >
+                        {item.label}
+                    </motion.span>
+
+                    {/* Arrow — enters from left on hover/active */}
+                    <div className="relative w-[22px] h-[18px] overflow-hidden shrink-0">
+                        {/* exit arrow */}
+                        <motion.div
+                            animate={
+                                lit
+                                    ? { x: 22, opacity: 0 }
+                                    : { x: 2, opacity: 0.35 }
+                            }
+                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                            className="absolute top-1/2 -translate-y-1/2 flex items-center text-[#555]"
+                        >
+                            <ArrowIcon />
+                        </motion.div>
+                        {/* enter arrow */}
+                        <motion.div
+                            animate={
+                                lit
+                                    ? { x: 2, opacity: 1 }
+                                    : { x: -20, opacity: 0 }
+                            }
+                            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+                            className="absolute top-1/2 -translate-y-1/2 flex items-center text-[#1a1000]"
+                        >
+                            <ArrowIcon />
+                        </motion.div>
+                    </div>
+                </div>
+
+                {/* ── Bottom glow bar ────────────────────────────────────── */}
+                <motion.div
+                    animate={{
+                        scaleX: isActive ? 1 : hovered ? 0.38 : 0,
+                        opacity: isActive ? 1 : hovered ? 0.45 : 0,
+                        boxShadow: isActive
+                            ? '0 0 14px rgba(255,194,26,0.7)'
+                            : 'none',
+                    }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="absolute bottom-0 left-0 right-0 h-[2px] bg-[#FFC21A] origin-left z-20"
+                />
+            </motion.div>
+        </Link>
+    );
+}
+
+/* tiny inline arrow icon */
+function ArrowIcon() {
+    return (
+        <svg
+            width="15"
+            height="15"
+            viewBox="0 0 15 15"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+        >
+            <path d="M2.5 7.5h10M9 4l3.5 3.5L9 11" />
+        </svg>
+    );
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   SIDEBAR
+───────────────────────────────────────────────────────────────────────────── */
 export default function DashboardSidebar() {
     const [isOpen, setIsOpen] = useState(false);
     const pathname = usePathname();
 
     return (
         <>
-            {/* Mobile Toggle */}
-            <button
+            {/* ── Mobile Toggle ─────────────────────────────────────────── */}
+            <motion.button
                 onClick={() => setIsOpen(!isOpen)}
-                className="lg:hidden fixed bottom-6 right-6 z-50 w-14 h-14 bg-black/90 backdrop-blur-xl border border-yellow-neo/50 text-yellow-neo rounded-xl flex items-center justify-center shadow-[0_0_20px_rgba(255,194,26,0.3)] hover:scale-105 active:scale-95 transition-all duration-300 group"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.93 }}
+                className="lg:hidden fixed bottom-6 right-6 z-50 w-[52px] h-[52px] bg-gradient-to-br from-[#ffe030] to-[#ffc21a] rounded-[13px] flex items-center justify-center text-[#1a1000] cursor-pointer shadow-[0_0_0_1px_rgba(255,194,26,0.3),0_8px_24px_rgba(255,194,26,0.25)] border-none"
             >
-                {isOpen ? <RiCloseLine size={24} /> : <RiMenu4Line size={24} />}
-            </button>
+                {isOpen ? <RiCloseLine size={22} /> : <RiMenu4Line size={22} />}
+            </motion.button>
 
-            {/* Mobile Overlay */}
+            {/* ── Mobile backdrop ───────────────────────────────────────── */}
             <AnimatePresence>
                 {isOpen && (
                     <motion.div
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="lg:hidden fixed inset-0 bg-black/90 backdrop-blur-md z-40"
                         onClick={() => setIsOpen(false)}
+                        className="lg:hidden fixed inset-0 bg-black/85 backdrop-blur-[8px] z-40"
                     />
                 )}
             </AnimatePresence>
 
-            {/* Sidebar Container */}
+            {/* ── Sidebar ───────────────────────────────────────────────── */}
             <aside
-                className={`fixed top-0 left-0 h-screen z-40 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-                    }`}
-                style={{ width: '290px' }}
+                className={`fixed top-0 left-0 h-screen w-[282px] z-40 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] ${!isOpen ? '-translate-x-full lg:translate-x-0' : 'translate-x-0'}`}
             >
-                {/* SVG Tech Background Layer */}
-                <div className="absolute inset-0 w-full h-full pointer-events-none overflow-hidden">
-                    {/* Dark Glass Base */}
-                    <div className="absolute inset-0 bg-[#080808]/95 backdrop-blur-xl border-r border-white/5" />
+                {/* ── Background layers ─────────────────────────────────── */}
+                <div className="absolute inset-0 bg-[#070707]/95 backdrop-blur-[20px] border-r border-white/5" />
 
-                    {/* Vertical Tech Line SVG */}
-                    <svg className="absolute top-0 right-0 h-full w-[20px]" preserveAspectRatio="none">
-                        <path
-                            d="M0,0 L0,100 L20,120 L20,300 L0,320 L0,1000"
-                            fill="none"
-                            stroke="rgba(255, 255, 255, 0.05)"
-                            strokeWidth="1"
-                        />
-                        {/* Glowing node moving down the line */}
-                        <circle cx="0" cy="0" r="2" fill="#FFC21A">
-                            <animateMotion
-                                path="M0,0 L0,100 L20,120 L20,300 L0,320 L0,1000"
-                                dur="10s"
-                                repeatCount="indefinite"
-                            />
-                        </circle>
-                    </svg>
+                {/* Subtle dot-grid wallpaper */}
+                <div className="absolute inset-0 bg-[radial-gradient(circle,rgba(255,255,255,0.025)_1px,transparent_1px)] bg-[length:28px_28px] pointer-events-none" />
 
-                    {/* Background Grid Texture */}
-                    <div
-                        className="absolute inset-0 opacity-[0.02]"
-                        style={{
-                            backgroundImage: 'linear-gradient(rgba(255, 255, 255, 0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.1) 1px, transparent 1px)',
-                            backgroundSize: '30px 30px'
-                        }}
+                {/* Animated yellow node on right edge */}
+                <svg className="absolute top-0 right-0 h-full w-[18px] pointer-events-none" preserveAspectRatio="none">
+                    <path
+                        d="M9,0 L9,200 L18,230 L18,500 L9,530 L9,1200"
+                        fill="none"
+                        stroke="rgba(255,255,255,0.04)"
+                        strokeWidth="1"
                     />
-                </div>
+                    <circle r="2.5" fill="#FFC21A" opacity="0.7">
+                        <animateMotion
+                            path="M9,0 L9,200 L18,230 L18,500 L9,530 L9,1200"
+                            dur="9s"
+                            repeatCount="indefinite"
+                        />
+                    </circle>
+                </svg>
 
-                <div className="relative flex flex-col h-full z-10 px-5">
-
-                    {/* Header Alignment Spacer */}
-                    <div className="h-[100px] flex items-end pb-4 justify-center">
-                        <div className="text-[10px] font-mono text-gray-500 tracking-[0.3em] uppercase opacity-50">
-                            :: System Navigation ::
+                {/* ── Content ───────────────────────────────────────────── */}
+                <div className="relative z-10 flex flex-col h-full px-[18px]">
+                    {/* Logo / brand area */}
+                    <div className="h-[100px] flex items-center gap-3 pl-1">
+                        <div className="w-8 h-8 bg-gradient-to-br from-[#ffe030] to-[#ffc21a] rounded-lg flex items-center justify-center shrink-0">
+                            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+                                <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#1a1000" />
+                                <rect x="9" y="1" width="6" height="6" rx="1.5" fill="#1a1000" />
+                                <rect x="1" y="9" width="6" height="6" rx="1.5" fill="#1a1000" />
+                                <rect x="9" y="9" width="6" height="6" rx="1.5" fill="#1a1000" />
+                            </svg>
+                        </div>
+                        <div>
+                            <div className="text-[15px] font-bold tracking-[0.08em] text-white uppercase">
+                                Aivion
+                            </div>
+                            <div className="font-mono text-[10px] text-[#FFC21A]/70 tracking-[0.2em] uppercase mt-[1px]">
+                                v2.4.1
+                            </div>
                         </div>
                     </div>
 
-                    {/* Navigation Items */}
-                    <nav className="flex-1 overflow-y-auto custom-scrollbar space-y-4 py-4">
-                        {sidebarItems.map((item) => {
-                            const isActive = pathname === item.href;
+                    {/* Section label */}
+                    <div className="font-mono text-[10px] text-[#444] tracking-[0.22em] uppercase pl-1 pb-3">
+                        :: Navigation
+                    </div>
 
-                            return (
-                                <Link key={item.id} href={item.href} onClick={() => setIsOpen(false)} className="block relative group perspective-500">
-                                    <div className="relative h-[56px] w-full transition-all duration-300 transform-style-3d group-hover:translate-z-2">
-
-                                        {/* THE BACKGROUND PLATE (Matches "ACCEPT" Image) */}
-                                        <div className={`
-                                            absolute inset-0 overflow-hidden transition-all duration-300
-                                            ${isActive
-                                                ? 'bg-gradient-to-b from-[#2a2a2a] to-[#1a1a1a]'
-                                                : 'bg-[#0f0f0f] hover:bg-[#151515]'
-                                            }
-                                        `}>
-                                            {/* Top Notch (The white tab at the top) */}
-                                            <div className={`
-                                                absolute top-0 left-1/2 -translate-x-1/2 h-[2px] transition-all duration-300
-                                                ${isActive ? 'w-20 bg-yellow-neo shadow-[0_0_10px_#FFC21A]' : 'w-12 bg-white/20 group-hover:bg-white/40'}
-                                            `} />
-                                            <div className={`
-                                                absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[4px] opacity-80
-                                                ${isActive ? 'bg-yellow-neo' : 'bg-white/10'}
-                                            `} style={{ clipPath: 'polygon(0 0, 100% 0, 80% 100%, 20% 100%)' }} />
-
-                                            {/* Diagonal Rays (The "X" background effect) */}
-                                            <div className="absolute inset-0 opacity-10 pointer-events-none">
-                                                <div className="absolute top-0 left-[-20%] w-[140%] h-full bg-gradient-to-r from-transparent via-white to-transparent transform -skew-x-12 translate-x-[-100%] group-hover:translate-x-[200%] transition-transform duration-1000 ease-in-out" />
-                                            </div>
-                                            {/* Static darker diagonals */}
-                                            <div className="absolute inset-0 bg-[linear-gradient(115deg,transparent_45%,rgba(0,0,0,0.4)_50%,transparent_55%)] pointer-events-none" />
-
-                                            {/* Bottom Bar (The Red/Orange strip) */}
-                                            <div className={`
-                                                absolute bottom-0 left-0 w-full h-[3px] transition-all duration-300
-                                                ${isActive
-                                                    ? 'bg-yellow-neo shadow-[0_0_15px_rgba(255,194,26,0.6)]'
-                                                    : 'bg-white/5 group-hover:bg-yellow-neo/50'
-                                                }
-                                            `} />
-                                        </div>
-
-                                        {/* Border Frame */}
-                                        <div className={`
-                                            absolute inset-0 border transition-colors duration-300 pointer-events-none
-                                            ${isActive ? 'border-yellow-neo/20' : 'border-white/5 group-hover:border-white/10'}
-                                        `} />
-
-                                        {/* Content Layer */}
-                                        <div className="relative h-full flex items-center justify-between px-6 z-10">
-                                            <div className="flex items-center gap-4">
-                                                <div className={`
-                                                    transition-colors duration-300
-                                                    ${isActive ? 'text-yellow-neo drop-shadow-[0_0_5px_rgba(255,194,26,0.8)]' : 'text-gray-500 group-hover:text-gray-300'}
-                                                `}>
-                                                    <item.icon size={20} />
-                                                </div>
-                                                <span className={`
-                                                    text-sm font-bold tracking-wider uppercase transition-colors duration-300
-                                                    ${isActive ? 'text-white' : 'text-gray-500 group-hover:text-gray-200'}
-                                                `}>
-                                                    {item.label}
-                                                </span>
-                                            </div>
-
-                                            {/* Active Status Light (Right Side) */}
-                                            {isActive && (
-                                                <motion.div
-                                                    layoutId="active-dot"
-                                                    className="w-1.5 hidden h-1.5 bg-yellow-neo rounded-full shadow-[0_0_8px_#FFC21A]"
-                                                />
-                                            )}
-                                        </div>
-                                    </div>
-                                </Link>
-                            );
-                        })}
+                    {/* Nav items */}
+                    <nav className="flex-1 overflow-y-auto flex flex-col gap-1.5 pb-6 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:'none'] [scrollbar-width:'none']">
+                        {sidebarItems.map((item) => (
+                            <NavButton
+                                key={item.id}
+                                item={item}
+                                isActive={pathname === item.href}
+                                setIsOpen={setIsOpen}
+                            />
+                        ))}
                     </nav>
+
+                    {/* Bottom user card */}
+                    <div className="pb-6 border-t hidden border-white/5 pt-4">
+                        <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-[10px] bg-white/[0.03] border border-white/5 cursor-pointer hover:bg-white/[0.05] transition-colors">
+                            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#ffe030] to-[#ffc21a] flex items-center justify-center font-bold text-[13px] text-[#1a1000] shrink-0">
+                                AK
+                            </div>
+                            <div className="flex-1 min-w-0">
+                                <div className="text-[13px] font-bold text-[#ddd] tracking-[0.05em] truncate">
+                                    Alex Kumar
+                                </div>
+                                <div className="text-[11px] text-[#444] mt-[1px] truncate">
+                                    Pro · Operator
+                                </div>
+                            </div>
+                            <div className="w-[7px] h-[7px] rounded-full bg-green-500 shadow-[0_0_8px_rgba(34,197,94,0.6)] shrink-0" />
+                        </div>
+                    </div>
                 </div>
             </aside>
-
-            <style jsx global>{`
-                .custom-scrollbar::-webkit-scrollbar { width: 0px; background: transparent; }
-                .perspective-500 { perspective: 500px; }
-                .transform-style-3d { transform-style: preserve-3d; }
-                .translate-z-2 { transform: translateZ(10px); }
-            `}</style>
         </>
     );
 }
