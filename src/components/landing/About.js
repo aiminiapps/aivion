@@ -175,75 +175,6 @@ const OptimizationVisual = () => (
     </div>
 );
 
-const ChartVisual = () => {
-    return (
-        <div className="relative w-full h-[280px] md:h-full flex items-end justify-end overflow-hidden pt-8 pl-6 md:pl-10">
-            {/* Grid Lines */}
-            <div className="absolute inset-0 pt-12 pb-10 flex flex-col justify-between z-0 px-8">
-                {[300, 250, 200, 150].map((val, i) => (
-                    <div key={i} className="relative w-full h-[1px] border-b border-dashed border-white/20">
-                        <span className="absolute -left-8 -top-2 text-white/60 text-[10px]">{val}</span>
-                    </div>
-                ))}
-            </div>
-
-            {/* Advanced Graph SVG Area */}
-            <div className="absolute inset-0 z-10 pl-16">
-                <svg className="w-full h-full drop-shadow-[0_0_12px_rgba(251,191,36,0.5)]" preserveAspectRatio="none" viewBox="0 0 100 100">
-                    <defs>
-                        <linearGradient id="yellowGradient" x1="0" x2="0" y1="0" y2="1">
-                            <stop offset="0%" stopColor="rgba(251, 191, 36, 0.2)" />
-                            <stop offset="100%" stopColor="rgba(251, 191, 36, 0)" />
-                        </linearGradient>
-                    </defs>
-                    
-                    <path d="M 0 100 Q 20 85 45 95 T 80 50 T 110 80 V 100 H 0 Z" fill="url(#yellowGradient)" />
-                    <path d="M 0 100 Q 25 70 50 85 T 85 40 T 110 60 V 100 H 0 Z" fill="rgba(255, 255, 255, 0.08)" />
-                    
-                    {/* Glowing flow line */}
-                    <motion.path 
-                        d="M -10 100 Q 20 85 45 95 T 80 50 T 110 80" 
-                        fill="none" 
-                        stroke="#FBBF24" 
-                        strokeWidth="2.5" 
-                        strokeLinecap="round"
-                        strokeDasharray="200"
-                        animate={{ strokeDashoffset: [200, 0] }}
-                        transition={{ duration: 5, repeat: Infinity, ease: "linear" }}
-                    />
-                </svg>
-            </div>
-
-            {/* Tooltip & Connecting Elements */}
-            <div className="absolute top-[40%] left-[60%] -translate-x-1/2 -translate-y-1/2 z-30">
-                <motion.div 
-                    animate={{ y: [-4, 4, -4] }}
-                    transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-                    className="bg-white text-black px-4 py-2.5 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.3)] flex items-center gap-3 w-[160px] backdrop-blur-sm"
-                >
-                    <motion.div 
-                        animate={{ scale: [1, 1.2, 1] }} 
-                        transition={{ duration: 2, repeat: Infinity }}
-                        className="w-2.5 h-2.5 rounded-full bg-[#FBBF24] shadow-[0_0_8px_#FBBF24]" 
-                    />
-                    <div className="flex flex-col">
-                        <span className="text-[14px] font-bold leading-tight tracking-tight">76,592.04</span>
-                        <span className="text-[10px] text-gray-500 font-medium leading-tight">Network activity</span>
-                    </div>
-                </motion.div>
-                
-                <div className="absolute top-[100%] left-[24px] w-px h-[60px] bg-gradient-to-b from-white/80 to-transparent" />
-                
-                <motion.div 
-                    animate={{ boxShadow: ["0 0 0 0 rgba(251,191,36,0.6)", "0 0 0 10px rgba(251,191,36,0)"] }}
-                    transition={{ duration: 1.5, repeat: Infinity }}
-                    className="absolute top-[calc(100%+55px)] left-[20px] w-2.5 h-2.5 rounded-full bg-white border-[2.5px] border-[#FBBF24]" 
-                />
-            </div>
-        </div>
-    );
-};
-
 const MetricsVisual = () => {
     return (
         <div className="relative w-full mt-8 flex flex-wrap gap-3">
@@ -339,9 +270,6 @@ export default function Features() {
                             <p className="text-white/85 text-[14px] leading-relaxed pr-2">
                                 AI customizes user interactions by analyzing behavior and preferences, delivering tailored recommendations and content.
                             </p>
-                        </div>
-                        <div className="md:w-[55%] relative w-full grow flex-1">
-                            <ChartVisual />
                         </div>
                     </SpotlightCard>
 
