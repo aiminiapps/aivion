@@ -235,7 +235,7 @@ export default function DashboardSidebar() {
                 {/* ── Content ───────────────────────────────────────────── */}
                 <div className="relative z-10 flex flex-col h-full px-[18px]">
                     {/* Logo / brand area */}
-                    <div className="h-[100px] flex items-center gap-3 pl-1">
+                    <div className="h-[100px] opacity-0 flex items-center gap-3 pl-1">
                         <div className="w-8 h-8 bg-gradient-to-br from-[#ffe030] to-[#ffc21a] rounded-lg flex items-center justify-center shrink-0">
                             <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                                 <rect x="1" y="1" width="6" height="6" rx="1.5" fill="#1a1000" />
