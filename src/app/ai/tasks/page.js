@@ -74,7 +74,7 @@ export default function AgentsPage() {
                 
                 {/* <SectionHeader 
                     title={<span>Task <span className="text-yellow-neo">Center</span></span>}
-                    subtitle="Complete missions to earn NEOS tokens"
+                    subtitle="Complete missions to earn AIVN tokens"
                 /> */}
 
                 <div className="pl-2 md:pl-8 border-l border-white/5">
