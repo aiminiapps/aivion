@@ -41,15 +41,21 @@ const MOCK_PORTFOLIO = {
 // --- COMPONENTS ---
 
 const TechCard = ({ children, title, icon: Icon, className = "", noPadding = false }) => (
-    <div className={`relative group bg-[#0a0a0a]/80 backdrop-blur-xl border border-white/5 rounded-xl overflow-hidden transition-all duration-500 hover:border-white/10 hover:shadow-2xl hover:shadow-black/50 ${className}`}>
-        {/* Soft Ambient Glow */}
-        <div className="absolute -top-20 -right-20 w-40 h-40 bg-white/5 rounded-full blur-3xl pointer-events-none opacity-0 group-hover:opacity-20 transition-opacity duration-700" />
+    <div className={`relative group bg-[#0a0a0a]/40 backdrop-blur-xl border border-white/[0.05] rounded-[16px] overflow-hidden transition-all duration-500 hover:border-white/[0.08] hover:bg-[#0a0a0a]/60 hover:shadow-2xl hover:shadow-black/50 ${className}`}>
+        {/* Soft Ambient Glow - toned down for flat-glass */}
+        <div className="absolute top-0 right-0 w-full h-[1px] bg-gradient-to-r from-transparent via-white/[0.1] to-transparent pointer-events-none" />
         
         {/* Header */}
         {title && (
-            <div className="relative flex items-center gap-3 p-6 pb-4 border-b border-white/5">
-                {Icon && <Icon className="text-yellow-neo opacity-90" size={18} />}
-                <h3 className="text-sm font-medium tracking-wide text-gray-200">{title}</h3>
+            <div className="relative flex items-center gap-3 px-6 py-5 border-b border-white/[0.05]">
+                {Icon && (
+                    <div className="p-1.5 rounded-md bg-white/[0.03] border border-white/[0.05]">
+                        <Icon className="text-[#FFC21A]" size={16} />
+                    </div>
+                )}
+                <h3 className="text-[13px] font-bold tracking-[0.08em] uppercase text-white/90">
+                    {title}
+                </h3>
             </div>
         )}
         
@@ -61,11 +67,11 @@ const TechCard = ({ children, title, icon: Icon, className = "", noPadding = fal
 );
 
 const SectionHeader = ({ title, subtitle }) => (
-    <div className="relative mb-10 pl-6">
+    <div className="relative mb-10">
         <motion.h1 
             initial={{ opacity: 0, x: -10 }}
             animate={{ opacity: 1, x: 0 }}
-            className="text-xl sm:text-3xl font-semibold tracking-tight text-white"
+            className="text-2xl sm:text-4xl font-bold tracking-tight text-white uppercase"
         >
             {title}
         </motion.h1>
@@ -74,7 +80,7 @@ const SectionHeader = ({ title, subtitle }) => (
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 0.1 }}
-                className="text-gray-500 text-sm mt-1"
+                className="text-[#888] text-sm mt-2 tracking-wide"
             >
                 {subtitle}
             </motion.p>
@@ -166,47 +172,29 @@ export default function AICommandCenter() {
     };
 
     return (
-        <div className="relative min-h-screen py-10 w-full overflow-hidden bg-[#050505]">
+        <div className="relative min-h-screen py-10 w-full overflow-hidden bg-[#020202]">
             
-            {/* --- BACKGROUND --- */}
+            {/* --- PREMIUM BACKGROUND --- */}
             <div className="absolute inset-0 pointer-events-none">
+                {/* Dot Grid */}
                 <div 
-                    className="absolute inset-0 opacity-[0.03]"
+                    className="absolute inset-0 opacity-[0.02]"
                     style={{ 
                         backgroundImage: 'radial-gradient(#ffffff 1px, transparent 1px)', 
                         backgroundSize: '32px 32px' 
                     }} 
                 />
-                <svg className="absolute top-0 left-0 w-full h-full opacity-20" preserveAspectRatio="none">
-                    <defs>
-                        <linearGradient id="lineGradient" x1="0%" y1="0%" x2="0%" y2="100%">
-                            <stop offset="0%" stopColor="#FFC21A" stopOpacity="0" />
-                            <stop offset="50%" stopColor="#FFC21A" stopOpacity="1" />
-                            <stop offset="100%" stopColor="#FFC21A" stopOpacity="0" />
-                        </linearGradient>
-                    </defs>
-                    <path 
-                        d="M 60 0 L 60 150 L 100 180 L 100 1000" 
-                        fill="none" 
-                        stroke="url(#lineGradient)" 
-                        strokeWidth="1" 
-                    />
-                    <circle r="3" fill="#FFC21A">
-                        <animateMotion 
-                            dur="8s" 
-                            repeatCount="indefinite"
-                            path="M 60 0 L 60 150 L 100 180 L 100 1000"
-                        />
-                    </circle>
-                </svg>
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[300px] bg-yellow-neo/5 blur-[100px] rounded-full pointer-events-none" />
+                
+                {/* Subtle Gradients */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-[#FFC21A]/[0.03] blur-[120px] rounded-full pointer-events-none" />
+                <div className="absolute bottom-0 right-0 w-[800px] h-[600px] bg-emerald-500/[0.02] blur-[150px] rounded-full pointer-events-none" />
             </div>
 
             {/* --- MAIN CONTENT --- */}
             <div className="relative z-10 container mx-auto px-6 md:px-12 py-10 max-w-7xl">
                 
                 <SectionHeader 
-                    title={<span>AI Command <span className="text-yellow-neo">Center</span></span>}
+                    title={<span>AI Command <span className="text-[#FFC21A]">Center</span></span>}
                     subtitle="System Status: Online & Monitoring"
                 />
 
@@ -214,7 +202,7 @@ export default function AICommandCenter() {
                     variants={containerVariants}
                     initial="hidden"
                     animate="show"
-                    className="space-y-12 pl-4 md:pl-8 border-l border-white/5"
+                    className="space-y-12 pl-4 md:pl-8 border-l border-white/[0.03]"
                 >
                     {/* --- PORTFOLIO SECTION --- */}
                     <AnimatePresence mode="wait">
@@ -226,17 +214,19 @@ export default function AICommandCenter() {
                                 animate={{ opacity: 1, y: 0 }}
                                 exit={{ opacity: 0, y: -10 }}
                             >
-                                <TechCard className="border-yellow-neo/20 bg-gradient-to-b from-yellow-neo/5 to-transparent">
+                                <TechCard className="border-[#FFC21A]/10 bg-gradient-to-b from-[#FFC21A]/[0.02] to-transparent">
                                     <div className="text-center py-20">
                                         <div className="relative inline-block mb-8">
-                                            <RiWallet3Line className="text-gray-500" size={64} />
-                                            <div className="absolute -top-1 -right-1 w-3 h-3 bg-yellow-neo rounded-full animate-ping"></div>
+                                            <div className="w-20 h-20 rounded-full bg-white/[0.03] border border-white/[0.05] flex items-center justify-center relative z-10">
+                                                <RiWallet3Line className="text-gray-400" size={32} />
+                                            </div>
+                                            <div className="absolute -inset-2 rounded-full border border-[#FFC21A]/20 animate-pulse pointer-events-none" />
                                         </div>
-                                        <h3 className="text-2xl font-semibold text-white mb-2">
+                                        <h3 className="text-2xl font-bold text-white mb-3 uppercase tracking-wider">
                                             Connect Neural Interface
                                         </h3>
-                                        <p className="text-gray-400 mb-8 max-w-md mx-auto">
-                                            Link your wallet to initialize the AI analysis modules.
+                                        <p className="text-gray-400 mb-8 max-w-md mx-auto text-sm leading-relaxed">
+                                            Link your wallet to initialize the AI analysis modules and start scanning your assets.
                                         </p>
                                     </div>
                                 </TechCard>
@@ -251,7 +241,9 @@ export default function AICommandCenter() {
                             >
                                 <TechCard className="flex flex-col items-center justify-center py-24">
                                     <LoadingSpinner />
-                                    <p className="text-gray-500 mt-6 text-sm font-medium animate-pulse">Scanning blockchain data...</p>
+                                    <p className="text-gray-500 mt-6 text-[13px] font-bold uppercase tracking-[0.1em] animate-pulse">
+                                        Scanning blockchain data...
+                                    </p>
                                 </TechCard>
                             </motion.div>
                         ) : (
@@ -268,19 +260,19 @@ export default function AICommandCenter() {
                                         <TechCard title="Total Portfolio Value" icon={RiWallet3Line}>
                                             <div className="flex items-end justify-between mb-8">
                                                 <div>
-                                                    <div className="text-5xl font-medium text-white tracking-tight">
+                                                    <div className="text-5xl font-bold text-white tracking-tight">
                                                         ${portfolio?.totalValue?.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) || '0.00'}
                                                     </div>
-                                                    <div className="flex items-center gap-3 text-sm text-gray-500 mt-3">
+                                                    <div className="flex items-center gap-3 text-sm text-gray-500 mt-3 font-mono">
                                                         <span className="flex items-center gap-2">
-                                                            <span className="w-1.5 h-1.5 rounded-full bg-intent-green shadow-[0_0_5px_#00ff00]"></span>
+                                                            <span className="w-2 h-2 rounded-full bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.5)]"></span>
                                                             {portfolio?.metrics?.assetCount || 0} Assets Tracked
                                                         </span>
                                                     </div>
                                                 </div>
                                                 <button 
                                                     onClick={loadPortfolioData} 
-                                                    className="p-3 rounded-full hover:bg-white/5 text-gray-400 hover:text-yellow-neo transition-all"
+                                                    className="p-3 rounded-xl bg-white/[0.03] border border-white/[0.05] hover:bg-white/[0.06] hover:border-white/[0.1] text-gray-400 hover:text-[#FFC21A] transition-all"
                                                 >
                                                     <RiRefreshLine size={20} />
                                                 </button>
@@ -348,22 +340,24 @@ export default function AICommandCenter() {
                                             <TechCard title="Strength Analysis" icon={RiCpuLine}>
                                                 <div className="space-y-6">
                                                     <div>
-                                                        <h4 className="text-xs font-semibold text-intent-green mb-3 flex items-center gap-2">
-                                                            <RiArrowUpLine /> Strengths
+                                                        <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-emerald-400 mb-3 flex items-center gap-2">
+                                                            <div className="p-1 rounded-md bg-emerald-400/10"><RiArrowUpLine /></div>
+                                                            Strengths
                                                         </h4>
                                                         <ul className="space-y-2">
                                                             {strength.strengths.map((s, i) => (
-                                                                <li key={i} className="text-sm text-gray-400 pl-3 border-l border-white/10">{s}</li>
+                                                                <li key={i} className="text-[13px] text-gray-400 pl-3 border-l-2 border-emerald-400/20 leading-relaxed">{s}</li>
                                                             ))}
                                                         </ul>
                                                     </div>
                                                     <div>
-                                                        <h4 className="text-xs font-semibold text-critical-red mb-3 flex items-center gap-2">
-                                                            <RiAlertLine /> Weaknesses
+                                                        <h4 className="text-[11px] font-bold uppercase tracking-[0.1em] text-red-400 mb-3 flex items-center gap-2 mt-6">
+                                                            <div className="p-1 rounded-md bg-red-400/10"><RiAlertLine /></div>
+                                                            Weaknesses
                                                         </h4>
                                                         <ul className="space-y-2">
                                                             {strength.weaknesses.map((w, i) => (
-                                                                <li key={i} className="text-sm text-gray-400 pl-3 border-l border-white/10">{w}</li>
+                                                                <li key={i} className="text-[13px] text-gray-400 pl-3 border-l-2 border-red-400/20 leading-relaxed">{w}</li>
                                                             ))}
                                                         </ul>
                                                     </div>
@@ -390,24 +384,26 @@ export default function AICommandCenter() {
                     </AnimatePresence>
 
                     {/* --- SIGNALS SECTION (ALWAYS VISIBLE) --- */}
-                    <motion.div variants={itemVariants} className="pt-8 border-t border-white/5">
+                    <motion.div variants={itemVariants} className="pt-8 border-t border-white/[0.05]">
                         <div className="flex items-center justify-between mb-6">
-                            <h2 className="text-xl font-medium text-white flex items-center gap-3">
-                                <RiFlashlightLine className="text-yellow-neo" />
+                            <h2 className="text-xl font-bold text-white flex items-center gap-3 uppercase tracking-wider">
+                                <div className="p-1.5 rounded-lg bg-[#FFC21A]/10 border border-[#FFC21A]/20">
+                                    <RiFlashlightLine className="text-[#FFC21A]" size={18} />
+                                </div>
                                 Economic Signal Feed
                             </h2>
-                            <button onClick={loadSignals} className="text-sm text-gray-500 hover:text-white flex items-center gap-2 transition-colors">
-                                <RiRefreshLine className={loadingSignals ? 'animate-spin' : ''} /> Refresh
+                            <button onClick={loadSignals} className="text-[11px] font-bold uppercase tracking-[0.1em] text-gray-400 hover:text-white flex items-center gap-2 transition-colors px-3 py-1.5 rounded-lg border border-transparent hover:border-white/[0.05] hover:bg-white/[0.02]">
+                                <RiRefreshLine className={loadingSignals ? 'animate-spin' : ''} size={14} /> Refresh
                             </button>
                         </div>
 
                         {loadingSignals && signals.length === 0 ? (
-                            <div className="text-center py-16 border border-dashed border-white/10 rounded-xl">
+                            <div className="text-center py-16 border border-dashed border-white/[0.05] rounded-[16px] bg-white/[0.01]">
                                 <LoadingSpinner />
                             </div>
                         ) : (
-                            <div className="space-y-4">
-                                {signals.slice(0, 5).map((signal) => (
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                {signals.slice(0, 4).map((signal) => (
                                     <SignalCard key={signal.id} signal={signal} />
                                 ))}
                             </div>
@@ -416,8 +412,10 @@ export default function AICommandCenter() {
 
                     {/* --- INTENT SCORES --- */}
                     <motion.div variants={itemVariants} className="pb-12">
-                        <h2 className="text-xl font-medium text-white mb-6 flex items-center gap-3">
-                            <RiFireLine className="text-critical-red" />
+                        <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-3 uppercase tracking-wider">
+                            <div className="p-1.5 rounded-lg bg-red-400/10 border border-red-400/20">
+                                <RiFireLine className="text-red-400" size={18} />
+                            </div>
                             Market Intent Scores
                         </h2>
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
@@ -450,19 +448,19 @@ export default function AICommandCenter() {
 function AssetRow({ symbol, balance, value, percentage, priceChange }) {
     const isPositive = priceChange >= 0;
     return (
-        <div className="group flex items-center justify-between p-4 rounded-lg bg-white/[0.02] border border-transparent hover:border-white/5 hover:bg-white/[0.04] transition-all duration-300">
+        <div className="group flex items-center justify-between p-4 rounded-[12px] bg-white/[0.02] border border-white/[0.03] hover:border-white/[0.08] hover:bg-white/[0.04] transition-all duration-300">
             <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-[#151515] border border-white/5 flex items-center justify-center text-gray-300 group-hover:text-yellow-neo transition-colors">
-                    <span className="font-semibold text-sm">{symbol}</span>
+                <div className="w-10 h-10 rounded-[10px] bg-gradient-to-br from-white/[0.05] to-transparent border border-white/[0.05] flex items-center justify-center text-gray-400 group-hover:text-[#FFC21A] transition-colors shadow-inner">
+                    <span className="font-bold text-[13px] tracking-wider">{symbol}</span>
                 </div>
                 <div>
-                    <div className="text-sm font-medium text-gray-200">{balance.toFixed(4)}</div>
-                    <div className="text-xs text-gray-500">${value.toFixed(2)}</div>
+                    <div className="text-sm font-semibold text-gray-200">{balance.toFixed(4)}</div>
+                    <div className="text-xs text-gray-500 font-mono">${value.toFixed(2)}</div>
                 </div>
             </div>
             <div className="text-right">
-                <div className="text-sm font-medium text-gray-200">{percentage.toFixed(1)}%</div>
-                <div className={`text-xs flex items-center gap-1 justify-end mt-1 ${isPositive ? 'text-intent-green' : 'text-critical-red'}`}>
+                <div className="text-sm font-semibold text-gray-200">{percentage.toFixed(1)}%</div>
+                <div className={`text-[11px] font-mono flex items-center gap-1 justify-end mt-1 ${isPositive ? 'text-emerald-400' : 'text-red-400'}`}>
                     {isPositive ? <RiArrowUpLine size={12} /> : <RiArrowDownLine size={12} />}
                     {Math.abs(priceChange).toFixed(1)}%
                 </div>
@@ -473,17 +471,17 @@ function AssetRow({ symbol, balance, value, percentage, priceChange }) {
 
 function MetricCard({ icon: Icon, label, value, color }) {
     const colorStyles = {
-        green: 'text-intent-green bg-intent-green/5',
-        yellow: 'text-yellow-neo bg-yellow-neo/5',
-        red: 'text-critical-red bg-critical-red/5',
+        green: 'text-emerald-400 bg-emerald-400/[0.03] border-emerald-400/[0.1]',
+        yellow: 'text-[#FFC21A] bg-[#FFC21A]/[0.03] border-[#FFC21A]/[0.1]',
+        red: 'text-red-400 bg-red-400/[0.03] border-red-400/[0.1]',
     };
     return (
-        <div className={`flex flex-col p-5 rounded-xl border border-white/5 ${colorStyles[color]} transition-colors hover:bg-opacity-80`}>
-            <div className="flex items-center gap-2 mb-auto opacity-80">
-                <Icon size={20} />
-                <span className="text-xs font-medium uppercase tracking-wider opacity-70">{label}</span>
+        <div className={`flex flex-col p-5 rounded-[14px] border transition-all duration-300 hover:bg-opacity-80 ${colorStyles[color]}`}>
+            <div className="flex items-center gap-2 mb-4 opacity-90">
+                <Icon size={18} />
+                <span className="text-[11px] font-bold uppercase tracking-[0.1em]">{label}</span>
             </div>
-            <div className="text-3xl font-medium mt-4 tracking-tight">{value}</div>
+            <div className="text-3xl font-bold tracking-tight text-white">{value}</div>
         </div>
     );
 }
@@ -496,22 +494,22 @@ function RecommendationCard({ recommendation }) {
         opportunity: RiLightbulbFlashLine,
     };
     const styleMap = {
-        warning: 'bg-yellow-neo/5 border-yellow-neo/20 text-yellow-neo',
-        risk: 'bg-critical-red/5 border-critical-red/20 text-critical-red',
-        info: 'bg-blue-500/5 border-blue-500/20 text-blue-500',
-        opportunity: 'bg-intent-green/5 border-intent-green/20 text-intent-green',
+        warning: 'bg-[#FFC21A]/[0.02] border-[#FFC21A]/[0.1] text-[#FFC21A]',
+        risk: 'bg-red-400/[0.02] border-red-400/[0.1] text-red-400',
+        info: 'bg-blue-400/[0.02] border-blue-400/[0.1] text-blue-400',
+        opportunity: 'bg-emerald-400/[0.02] border-emerald-400/[0.1] text-emerald-400',
     };
     const Icon = iconMap[recommendation.type] || RiInformationLine;
     const styles = styleMap[recommendation.type] || styleMap.info;
 
     return (
-        <div className={`flex gap-4 p-5 rounded-xl border ${styles} transition-transform hover:scale-[1.01]`}>
-            <div className="mt-0.5"><Icon size={20} /></div>
+        <div className={`flex gap-4 p-5 rounded-[14px] border transition-transform duration-300 hover:-translate-y-1 ${styles}`}>
+            <div className="mt-1 p-2 rounded-lg bg-current/10 h-fit"><Icon size={18} className="text-current" /></div>
             <div>
-                <h4 className="text-sm font-semibold text-gray-100 mb-1">{recommendation.title}</h4>
-                <p className="text-xs text-gray-400 mb-3 leading-relaxed">{recommendation.message}</p>
-                <div className="text-xs font-semibold uppercase tracking-wider opacity-80 flex items-center gap-2">
-                    <span className="w-1 h-1 rounded-full bg-current"></span>
+                <h4 className="text-[13px] font-bold text-gray-100 mb-1.5 uppercase tracking-wide">{recommendation.title}</h4>
+                <p className="text-xs text-gray-400 mb-4 leading-relaxed">{recommendation.message}</p>
+                <div className="text-[10px] font-bold uppercase tracking-[0.1em] opacity-90 flex items-center gap-2">
+                    <span className="w-1.5 h-1.5 rounded-full bg-current"></span>
                     {recommendation.action}
                 </div>
             </div>
@@ -521,31 +519,32 @@ function RecommendationCard({ recommendation }) {
 
 function SignalCard({ signal }) {
     const typeConfig = {
-        risk: { icon: RiAlertLine, color: 'text-critical-red', border: 'border-l-critical-red' },
-        opportunity: { icon: RiLightbulbFlashLine, color: 'text-intent-green', border: 'border-l-intent-green' },
-        action: { icon: RiFlashlightLine, color: 'text-blue-500', border: 'border-l-blue-500' },
-        observation: { icon: RiInformationLine, color: 'text-gray-400', border: 'border-l-gray-600' },
+        risk: { icon: RiAlertLine, color: 'text-red-400', bg: 'bg-red-400/10', border: 'border-red-400/20' },
+        opportunity: { icon: RiLightbulbFlashLine, color: 'text-emerald-400', bg: 'bg-emerald-400/10', border: 'border-emerald-400/20' },
+        action: { icon: RiFlashlightLine, color: 'text-blue-400', bg: 'bg-blue-400/10', border: 'border-blue-400/20' },
+        observation: { icon: RiInformationLine, color: 'text-gray-400', bg: 'bg-gray-400/10', border: 'border-gray-400/20' },
     };
     const config = typeConfig[signal.type] || typeConfig.observation;
     const Icon = config.icon;
 
     return (
-        <div className={`relative bg-[#0F0F0F] border border-white/5 border-l-2 ${config.border} p-5 rounded-r-lg hover:bg-[#141414] transition-colors group`}>
+        <div className={`relative bg-white/[0.02] border border-white/[0.05] p-5 rounded-[14px] hover:bg-white/[0.04] hover:border-white/[0.1] transition-all duration-300 group`}>
             <div className="flex items-start gap-4">
-                <div className={`mt-1 ${config.color}`}><Icon size={18} /></div>
+                <div className={`mt-0.5 p-2 rounded-lg ${config.bg} ${config.color} border ${config.border}`}>
+                    <Icon size={16} />
+                </div>
                 <div className="flex-1 min-w-0">
-                    <div className="flex items-start justify-between mb-1">
-                        <h4 className="text-sm font-semibold text-gray-200 truncate pr-2">{signal.title}</h4>
-                        <div className="flex flex-col items-end flex-shrink-0">
-                            <span className={`text-lg font-medium ${config.color}`}>{signal.intentScore}</span>
+                    <div className="flex items-start justify-between mb-2">
+                        <h4 className="text-[14px] font-bold text-gray-200 truncate pr-2">{signal.title}</h4>
+                        <div className={`text-sm font-mono font-bold px-2 py-0.5 rounded-md ${config.bg} ${config.color}`}>
+                            {signal.intentScore}
                         </div>
                     </div>
-                    <div className="flex items-center gap-3 text-xs text-gray-500 mb-2">
-                        <span className="flex items-center gap-1"><RiRobot2Line size={12}/> {signal.agent}</span>
-                        <span>•</span>
-                        <span className="flex items-center gap-1"><RiTimeLine size={12}/> {new Date(signal.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    <p className="text-[13px] text-gray-400 leading-relaxed mb-3 line-clamp-2">{signal.explanation}</p>
+                    <div className="flex items-center gap-4 text-[11px] text-gray-500 font-mono uppercase tracking-wider">
+                        <span className="flex items-center gap-1.5"><RiRobot2Line size={12} className="text-gray-400"/> {signal.agent}</span>
+                        <span className="flex items-center gap-1.5"><RiTimeLine size={12} className="text-gray-400"/> {new Date(signal.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
                     </div>
-                    <p className="text-xs text-gray-400 leading-relaxed line-clamp-2">{signal.explanation}</p>
                 </div>
             </div>
         </div>
@@ -553,19 +552,19 @@ function SignalCard({ signal }) {
 }
 
 function IntentScoreCard({ type, score, description, isInverse }) {
-    let colorClass = "text-yellow-neo";
+    let colorClass = "text-[#FFC21A]";
     const numScore = parseFloat(score);
     if (isInverse) {
-        if (numScore > 7) colorClass = "text-critical-red";
-        else if (numScore < 4) colorClass = "text-intent-green";
+        if (numScore > 7) colorClass = "text-red-400";
+        else if (numScore < 4) colorClass = "text-emerald-400";
     } else {
-        if (numScore > 7) colorClass = "text-intent-green";
+        if (numScore > 7) colorClass = "text-emerald-400";
         else if (numScore < 4) colorClass = "text-gray-400";
     }
     return (
         <TechCard noPadding className="flex flex-col items-center justify-center p-8 text-center bg-gradient-to-br from-white/[0.02] to-transparent">
-            <div className={`text-5xl font-medium mb-3 ${colorClass} tracking-tighter`}>{score}</div>
-            <div className="text-sm font-medium text-gray-200 mb-1">{type}</div>
+            <div className={`text-6xl font-bold mb-4 ${colorClass} tracking-tighter`}>{score}</div>
+            <div className="text-[13px] font-bold text-white mb-2 uppercase tracking-[0.1em]">{type}</div>
             <div className="text-xs text-gray-500">{description}</div>
         </TechCard>
     );
