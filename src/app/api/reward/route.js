@@ -1,12 +1,12 @@
 import { NextResponse } from 'next/server';
 
-// ✅ AIVNP Token Transaction API - Updated for Aivion Ecosystem
+// ✅ AIVNU Token Transaction API - Updated for Aivion Ecosystem
 
 const ADMIN_PRIVATE_KEY = process.env.ADMIN_PRIVATE_KEY;
 const TOKEN_CONTRACT_ADDRESS = process.env.TOKEN_CONTRACT_ADDRESS;
 const BSC_RPC_URL = 'https://bsc-dataseed1.binance.org';
 
-console.log('🔧 AIVNP Transaction API Configuration:');
+console.log('🔧 AIVNU Transaction API Configuration:');
 console.log('- Admin Key:', ADMIN_PRIVATE_KEY ? '✅ Present' : '❌ Missing');
 console.log('- Token Address:', TOKEN_CONTRACT_ADDRESS ? '✅ Present' : '❌ Missing');
 
@@ -54,7 +54,7 @@ function createTransferData(recipientAddress, tokenAmountWei) {
 
 export async function POST(request) {
   const startTime = Date.now();
-  console.log('\n🎯 AIVNP Transaction API called at:', new Date().toISOString());
+  console.log('\n🎯 AIVNU Transaction API called at:', new Date().toISOString());
 
   try {
     // Environment validation
@@ -71,7 +71,7 @@ export async function POST(request) {
 
     console.log('📦 Processing:', isWelcomeBonus ? 'Welcome Bonus' : `Task: ${taskId}`);
     console.log('👤 To User:', address);
-    console.log('💰 Amount:', reward, 'AIVNP');
+    console.log('💰 Amount:', reward, 'AIVNU');
 
     // Load ethers v6
     const ethers = await import('ethers');
@@ -233,8 +233,8 @@ export async function POST(request) {
 
     const processingTime = Date.now() - startTime;
 
-    console.log('🎉 AIVNP TRANSACTION SUCCESSFUL!');
-    console.log('✅ Sent', reward, 'AIVNP from', adminWallet.address, 'to', address);
+    console.log('🎉 AIVNU TRANSACTION SUCCESSFUL!');
+    console.log('✅ Sent', reward, 'AIVNU from', adminWallet.address, 'to', address);
     console.log('✅ TX Hash:', txHash);
     console.log('⏱️ Processing time:', processingTime, 'ms');
 
@@ -244,7 +244,7 @@ export async function POST(request) {
       blockNumber: parseInt(receipt.blockNumber, 16),
       gasUsed: parseInt(receipt.gasUsed, 16),
       amount: reward,
-      symbol: 'AIVNP',
+      symbol: 'AIVNU',
       recipient: address,
       sender: adminWallet.address,
       processingTime,
@@ -276,7 +276,7 @@ export async function GET() {
       blockNumber: parseInt(blockNumber, 16),
       adminWallet: adminWallet.address,
       tokenContract: TOKEN_CONTRACT_ADDRESS,
-      tokenSymbol: 'AIVNP',
+      tokenSymbol: 'AIVNU',
       network: 'Binance Smart Chain (Mainnet)',
       chainId: 56,
       rpcUrl: BSC_RPC_URL,

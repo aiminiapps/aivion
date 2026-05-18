@@ -26,9 +26,9 @@ const Navbar = () => {
     }, []);
 
     const navLinks = [
-        { name: 'X', href: '#', icon: RiTwitterXFill },
-        { name: 'Docs', href: '#', icon: RiFileTextLine },
-        { name: 'BSC Scan', href: '#', icon: RiBnbLine },
+        { name: 'X', href: 'https://x.com/aivnworld', icon: RiTwitterXFill },
+        { name: 'Docs', href: 'https://aivion.gitbook.io/aivion-docs/', icon: RiFileTextLine },
+        { name: 'BSC Scan', href: 'https://bscscan.com/token/0x3237fFf23D84F3D8D740F2bFC3C063E63513C83a', icon: RiBnbLine },
     ];
 
     return (

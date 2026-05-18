@@ -23,9 +23,9 @@ const Footer = () => {
 
                     {/* Premium Social/Link Nodes */}
                     <div className="flex items-center gap-4">
-                        <FooterLink icon={RiTwitterXFill} label="X" href="https://twitter.com/aivion_ai" />
-                        <FooterLink icon={RiBnbLine} label="BSC Scan" href="https://bscscan.com/" />
-                        <FooterLink icon={RiFileTextLine} label="Docs" href="#" />
+                        <FooterLink icon={RiTwitterXFill} label="X" href="https://x.com/aivnworld" />
+                        <FooterLink icon={RiBnbLine} label="BSC Scan" href="https://bscscan.com/token/0x3237fFf23D84F3D8D740F2bFC3C063E63513C83a" />
+                        <FooterLink icon={RiFileTextLine} label="Docs" href="https://aivion.gitbook.io/aivion-docs/" />
                     </div>
                 </div>
 

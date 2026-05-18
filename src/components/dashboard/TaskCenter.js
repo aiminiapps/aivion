@@ -24,7 +24,7 @@ import Image from 'next/image';
 // --- CONFIGURATION ---
 const STORAGE_KEY = 'aivn-task-center';
 const TOKEN_CONTRACT = process.env.NEXT_PUBLIC_TOKEN_CONTRACT_ADDRESS || '0x...';
-const TOKEN_TICKER = "$AIVN";
+const TOKEN_TICKER = "$AIVNU";
 
 // --- ANIMATIONS (Fixed: Added these back) ---
 const fadeIn = {
@@ -507,7 +507,7 @@ export default function TaskCenter() {
           type: 'ERC20',
           options: {
             address: TOKEN_CONTRACT,
-            symbol: 'AIVN',
+            symbol: 'AIVNU',
             decimals: 18,
             image: 'https://neo-sapiens.xyz/token.png' 
           }
@@ -611,7 +611,7 @@ export default function TaskCenter() {
                     Task <span className="text-yellow-neo">Center</span>
                 </h1>
                 <p className="text-gray-500 text-sm max-w-md">
-                    Complete missions to earn AIVN tokens.
+                    Complete missions to earn AIVNU tokens.
                 </p>
             </div>
             
@@ -659,7 +659,7 @@ export default function TaskCenter() {
                                 <Image src="/token.png" alt="Token" width={25} height={25} className="rounded-full" />
                                 <div className="text-2xl font-bold text-white tracking-tight">{TOKEN_TICKER}</div>
                             </div>
-                            <div className="text-xs text-gray-400 font-mono mt-1">Token Name: Aivion Token</div>
+                            <div className="text-xs text-gray-400 font-mono mt-1">Token Name: Aivion User</div>
                             <div className="text-xs text-intent-green font-mono mt-1">BEP-20 / BSC</div>
                         </div>
                         
@@ -722,7 +722,7 @@ export default function TaskCenter() {
                     <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                         {[
                             { label: 'Directives', val: `${stats.completed}/${stats.total}`, icon: FaCheckCircle, color: 'text-intent-green', bg: 'bg-intent-green/10' },
-                            { label: 'AIVN Earned', val: stats.earned, icon: RiExchangeFundsLine, color: 'text-yellow-neo', bg: 'bg-yellow-neo/10' },
+                            { label: 'AIVNU Earned', val: stats.earned, icon: RiExchangeFundsLine, color: 'text-yellow-neo', bg: 'bg-yellow-neo/10' },
                             { label: 'Progress', val: `${Math.round(stats.progress)}%`, icon: FaChartLine, color: 'text-blue-500', bg: 'bg-blue-500/10' },
                             { label: 'Streak', val: `${getStorage()?.stats?.currentStreak || 0} Days`, icon: FaFire, color: 'text-orange-500', bg: 'bg-orange-500/10' },
                         ].map((s, i) => (
