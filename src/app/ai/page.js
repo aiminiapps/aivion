@@ -38,7 +38,7 @@ const MOCK_PORTFOLIO = {
     ]
 };
 
-// --- COMPONENTS ---
+// --- COMPONENTS --- 
 
 const TechCard = ({ children, title, icon: Icon, className = "", noPadding = false }) => (
     <div className={`relative group bg-[#0a0a0a]/40 backdrop-blur-xl border border-white/[0.05] rounded-[16px] overflow-hidden transition-all duration-500 hover:border-white/[0.08] hover:bg-[#0a0a0a]/60 hover:shadow-2xl hover:shadow-black/50 ${className}`}>

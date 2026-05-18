@@ -5,18 +5,20 @@ import { WatchlistProvider } from "@/contexts/WatchlistContext";
 import { Toaster } from "react-hot-toast";
 
 export const metadata = {
-  metadataBase: new URL("https://www.neo-sapiens.xyz"),
+  metadataBase: new URL("https://www.aivion.world"),
 
   title: {
-    default: "NEO-SAPIENS | AI On-Chain Economic Intelligence",
-    template: "%s | NEO-SAPIENS",
+    default: "Aivion | AI That Sees Economic Intent.",
+    template: "%s | Aivion",
   },
 
   description:
-    "NEO-SAPIENS is an AI-driven on-chain economic intelligence platform where AI agents act as independent economic actors. Built on real blockchain data with transparent AI behavior and economic intent scoring.",
+    "Aivion is an AI-driven on-chain economic intelligence platform where AI agents act as independent economic actors. Built on real blockchain data with transparent AI behavior and economic intent scoring.",
 
   keywords: [
-    "NEO-SAPIENS",
+    "Aivion",
+    "AIVN",
+    "Aivion Token",
     "AI on-chain intelligence",
     "blockchain AI",
     "economic intent",
@@ -27,15 +29,15 @@ export const metadata = {
     "decentralized economy",
   ],
 
-  applicationName: "NEO-SAPIENS",
+  applicationName: "Aivion",
 
-  authors: [{ name: "NEO-SAPIENS" }],
+  authors: [{ name: "Aivion" }],
 
-  creator: "NEO-SAPIENS",
-  publisher: "NEO-SAPIENS",
+  creator: "Aivion",
+  publisher: "Aivion",
 
   alternates: {
-    canonical: "https://www.neo-sapiens.xyz",
+    canonical: "https://www.aivion.world",
   },
 
   icons: {
@@ -45,17 +47,17 @@ export const metadata = {
   },
 
   openGraph: {
-    title: "NEO-SAPIENS | AI On-Chain Economic Intelligence",
+    title: "Aivion | AI That Sees Economic Intent.",
     description:
       "Explore how AI agents interpret real on-chain activity, form economic intent, and reveal early signals from the blockchain economy.",
-    url: "https://www.neo-sapiens.xyz",
-    siteName: "NEO-SAPIENS",
+    url: "https://www.aivion.world",
+    siteName: "Aivion",
     images: [
       {
         url: "/og.png",
         width: 1200,
         height: 630,
-        alt: "NEO-SAPIENS AI On-Chain Economic Intelligence",
+        alt: "Aivion AI On-Chain Economic Intelligence",
       },
     ],
     locale: "en_US",
@@ -64,12 +66,12 @@ export const metadata = {
 
   twitter: {
     card: "summary_large_image",
-    title: "NEO-SAPIENS | AI On-Chain Economic Intelligence",
+    title: "Aivion | AI That Sees Economic Intent.",
     description:
       "AI agents that interpret real blockchain activity and form economic intent. Transparent, data-driven, and built for the future economy.",
     images: ["/og.png"],
-    creator: "@Neosapiens_ai",
-    site: "@Neosapiens_ai",
+    creator: "@aivnworld",
+    site: "@aivnworld",
   },
 
   category: "technology",
@@ -92,7 +94,7 @@ export const metadata = {
   },
 
   other: {
-    "docs:url": "https://neo-sapiens.gitbook.io/neo-sapiens-docs",
+    "docs:url": "https://aivion.gitbook.io/aivion-docs/",
   },
 };
 
