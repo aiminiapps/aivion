@@ -360,15 +360,15 @@ export default function TaskCenter() {
   const [processingTask, setProcessingTask] = useState(null);
   const [notification, setNotification] = useState(null);
 
-  // Updated Tasks content to match NEO-SAPIENS theme
+  // Updated Tasks content to match Aivion theme
   const taskDefinitions = useMemo(() => ({
     followX: {
       id: 'followX',
-      title: 'Link with NEO-SAPIENS',
-      description: 'Follow @NeoSapiensAI for governance updates & protocols',
+      title: 'Link with Aivion',
+      description: 'Follow @aivnworld for governance updates & protocols',
       reward: 100,
       icon: RiTwitterXFill,
-      action: 'https://twitter.com/intent/follow?screen_name=Neosapiens_ai',
+      action: 'https://twitter.com/intent/follow?screen_name=aivnworld',
       type: 'protocol',
       difficulty: 'low'
     },
@@ -378,7 +378,7 @@ export default function TaskCenter() {
       description: 'Like the latest system update on X',
       reward: 50,
       icon: FaThumbsUp,
-      action: 'https://x.com/Neosapiens_ai',
+      action: 'https://x.com/AIVNworld/status/2056042056909537477?s=20',
       type: 'social',
       difficulty: 'low'
     },
@@ -388,7 +388,7 @@ export default function TaskCenter() {
       description: 'Comment on our latest thread about AI Accountability',
       reward: 75,
       icon: FaComment,
-      action: 'https://x.com/Neosapiens_ai',
+      action: 'https://x.com/AIVNworld/status/2056042056909537477?s=20',
       type: 'social',
       difficulty: 'med'
     },
@@ -398,18 +398,8 @@ export default function TaskCenter() {
       description: 'Retweet the pinned operational directive',
       reward: 60,
       icon: FaRetweet,
-      action: 'https://x.com/NeoSapiensAI',
+      action: 'https://x.com/AIVNworld/status/2056042056909537477?s=20',
       type: 'social',
-      difficulty: 'low'
-    },
-    joinTelegram: {
-      id: 'joinTelegram',
-      title: 'Enter Neural Network',
-      description: 'Join the NEO-SAPIENS Governance Channel',
-      reward: 80,
-      icon: RiTelegram2Line,
-      action: 'https://t.me/NeoSapiensAI',
-      type: 'protocol',
       difficulty: 'low'
     },
     shareX: {
@@ -418,7 +408,7 @@ export default function TaskCenter() {
       description: 'Share your PoEI Score on X',
       reward: 90,
       icon: FaShare,
-      action: 'https://twitter.com/intent/tweet?text=I%20am%20aligned%20with%20@Neosapiens_ai.%20My%20Economic%20Intent%20Verified.',
+      action: 'https://twitter.com/intent/tweet?text=I%20am%20aligned%20with%20@aivnworld.%20AI%20That%20Sees%20Economic%20Intent.',
       type: 'social',
       difficulty: 'med'
     }

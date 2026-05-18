@@ -42,13 +42,13 @@ function createTransferData(recipientAddress, tokenAmountWei) {
   const amountHex = BigInt(tokenAmountWei).toString(16);
   const paddedAmount = amountHex.padStart(64, '0');
   const data = TRANSFER_FUNCTION_SIGNATURE + paddedAddress + paddedAmount;
-  
+
   // Debug log (optional, can be removed in prod)
   // console.log('🔍 Transfer Data Construction:');
   // console.log('- Function Sig:', TRANSFER_FUNCTION_SIGNATURE);
   // console.log('- Address:', recipientAddress, '→', paddedAddress);
   // console.log('- Amount Wei:', tokenAmountWei, '→', paddedAmount);
-  
+
   return data;
 }
 
@@ -146,7 +146,7 @@ export async function POST(request) {
     } else {
       // Validate welcome bonus amount
       if (reward !== validTasks.welcomeBonus) {
-         return NextResponse.json({ error: 'Invalid welcome bonus amount' }, { status: 400 });
+        return NextResponse.json({ error: 'Invalid welcome bonus amount' }, { status: 400 });
       }
     }
 
